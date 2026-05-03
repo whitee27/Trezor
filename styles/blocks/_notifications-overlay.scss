@@ -1,0 +1,115 @@
+.notifications-overlay {
+  position: fixed;
+  top: 13px;          // отступ от хедера — подгони под себя
+  right: 15px;
+  z-index: 100;
+  width: 471px;
+
+  // По умолчанию скрыт.
+  // Паттерн с visibility:
+  //   - при ОТКРЫТИИ: visibility переключается мгновенно (0s 0s), opacity плавно
+  //   - при ЗАКРЫТИИ: visibility ждёт пока opacity отработает (0s 0.2s)
+  // Без этой задержки при закрытии содержимое (включая __tabs) "мерцает" так как
+  // visibility реагирует не одновременно с opacity.
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0s linear 0.2s;
+
+  // модификатор открытого состояния
+  &--is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0s linear 0s;
+  }
+
+  &__panel {
+    border: 1px solid #e4e6eb;
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 3px 5px 0 rgba(0, 0, 0, 0.04);
+    padding: 12px 13px 16px 13px;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid #edeff2;
+    padding-bottom: 5px;
+    margin-bottom: 11px;
+    align-items: center;
+  }
+
+  &__tabs {
+    display: flex;
+    gap: 16px;
+  }
+
+  &__tab {
+    position: relative;
+    background: none;
+    border: none;
+    padding: 0;
+    font-weight: 500;
+    font-size: 13px;
+    color: #141609;
+    cursor: pointer;
+
+    // активный таб — нижняя чёрная полоска
+    &--active {
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -14px;        // перекрывает border-bottom хедера
+        height: 2px;
+        background-color: #141609;
+      }
+    }
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: #e6e8eb;
+    border: none;
+    border-radius: 10px;
+    color: #2b2e32;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: #e5e7eb;
+    }
+  }
+
+  &__body {
+    padding-top: 4px;
+  }
+
+  &__title {
+    margin-bottom: 2px;
+    font-weight: 600;
+    font-size: 15px;
+    color: #141609;
+  }
+
+  &__description {
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: -0.01em;
+    color: #59626d;
+  }
+}

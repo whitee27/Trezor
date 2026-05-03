@@ -1,0 +1,27 @@
+@use "normalize";
+@use "fonts";
+@use "variables";
+@use "utils";
+@use "globals";
+
+@use "blocks/auth";
+@use 'blocks/button';
+@use 'blocks/import';
+@use 'blocks/create';
+@use 'blocks/docs-modal';
+@use 'blocks/register';
+@use 'blocks/verify';
+@use 'blocks/account';
+@use 'blocks/sidebar';
+@use 'blocks/dashboard';
+@use 'blocks/assets';
+@use 'blocks/transactions';
+@use 'blocks/add-account';
+@use 'blocks/receive';
+@use 'blocks/receive-modal';
+@use 'blocks/receive-coin';
+@use 'blocks/notifications-overlay';
+@use 'blocks/settings';
+@use 'blocks/market';
+@use 'blocks/reports';
+@use 'blocks/animations';

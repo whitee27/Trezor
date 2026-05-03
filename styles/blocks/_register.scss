@@ -1,0 +1,182 @@
+/* BLOCK: register */
+.register {
+  background-color: #ffffff;
+  border-radius: 17px;
+  width: 790px;
+  height: 299px;
+  padding: 24px 27px 0px 21px;
+  margin-bottom: 113px;
+
+  &__description {
+    padding-bottom: 38px;
+  }
+
+  &__process {
+    width: 790px;
+    display: flex;
+    align-items: center;
+    column-gap: 20px;
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    &-box {
+      border-radius: 55px;
+      width: 250px;
+      height: 5px;
+      background: #ccd0d7;
+
+      &.is-active {
+        background: #5ad38e;
+      }
+    }
+  }
+
+  &__back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 15px;
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    color: #59626d;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    transition-duration: 0.2s;
+    position: absolute;
+    top: 211px;
+    left: 64px;
+  }
+
+  &__icon {
+    padding-top: 145px;
+  }
+
+  &__title-alt {
+    padding-block: 25px 17px;
+  }
+
+  &__link {
+    background: #5ad38e;
+    border-radius: 13px;
+    width: 400px;
+    height: 51px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    text-align: center;
+    color: #14231d;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition-duration: 0.2s;
+    cursor:  pointer;
+    border: none;
+    outline: none;
+  }
+
+  &__links-alt {
+    padding-top: 207px;
+  }
+}
+
+/* ELEMENT: register__words */
+.register__words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 15px;
+  margin-bottom: 23px;
+  list-style: none;
+}
+
+/* ELEMENT: register__word */
+.register__word {
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 145%;
+  color: #141609;
+}
+
+/* ELEMENT: register__word-number */
+.register__word-number {
+  color: #59626d;
+  margin-right: 4px;
+}
+
+/* ELEMENT: register__copy */
+.register__copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #5ad38e;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.register__copy:hover {
+  color: #22c55e;
+}
+
+/* MODIFIER: register__copy--copied */
+.register__copy--copied {
+  color: #22c55e;
+}
+
+/* ELEMENT: register__copy-icon */
+.register__copy-icon {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* ELEMENT: register__copy-wrap */
+.register__copy-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+/* ELEMENT: register__button */
+.register__button {
+  border-radius: 13px;
+  width: 740px;
+  height: 51px;
+  background: #5ad38e;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: #14231d;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-bottom: 21px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+.register__button:hover {
+  background-color: #4ade80;
+}
+
+/* ELEMENT: register__notice */
+.register__notice {
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: #a0a4ac;
+}

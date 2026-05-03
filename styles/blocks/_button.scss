@@ -1,0 +1,13 @@
+.button {
+  background: #3b3b3b;
+  border: 1px solid #3b3b3b;
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 12px;
+  user-select:  none;
+  cursor: pointer;
+  color: #fff;
+  transition-duration: 0.5s;
+}

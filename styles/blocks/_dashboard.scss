@@ -1,0 +1,137 @@
+.dashboard {
+  width: 923px;
+
+  &__header {
+    padding: 13px 15px;
+    border-bottom: 1px solid #edeff2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__title {
+    font-weight: 600;
+    font-size: 30px;
+    letter-spacing: -0.02em;
+    color: #141609;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    column-gap: 30px;
+  }
+
+  &__notifications-button {
+    background: transparent;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition-duration:  0.2s;
+    padding: 0;
+  }
+
+  &__receive-button {
+    background: #5ad38e;
+    border-radius: 9px;
+    width: 109px;
+    height: 36px;
+    column-gap: 9px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    color: #14231d;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition-duration:  0.2s;
+    
+    &:hover,
+    &:active {
+      background-color: #4CC781;
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    padding-top: 37px;
+    row-gap: 9px;
+    margin-inline: 15px;
+  }
+
+  &__subtitle {
+    font-weight: 600;
+    font-size: 21px;
+    letter-spacing: -0.02em;
+    color: #141609;
+  }
+
+  &__description {
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    color: #a0a4ac;
+  }
+
+  &__chart {
+    margin-top: 13px;
+    border-radius: 17px;
+    width: 893px;
+    height: 416px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    margin-inline: 15px;
+
+    &-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #edeff2;
+      padding: 9px 25px 12px 24px;
+    }
+
+    &-balance {
+      font-weight: 700;
+      font-size: 45px;
+      letter-spacing: -0.02em;
+      color: #141609;
+
+      &--alt {
+        font-weight: 400;
+        font-size: 15px;
+        color: #59626d;
+      }
+    }
+
+    &-buttons {
+      display: flex;
+      align-items: center;
+      column-gap: 12px;
+    }
+
+    &-button {
+      padding: 0;
+      background: transparent;
+      font-weight: 500;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      color: #59626d;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition-duration:  0.2s;
+
+      &.is-active {
+        color: #141609;
+      }
+    }
+  }
+}

@@ -1,0 +1,333 @@
+.assets {
+  padding-inline: 15px;
+
+  &__coin-icon {
+    position: relative;
+    min-width: 48px;
+    min-height: 48px;
+    flex-shrink: 0; // чтобы иконка не сжималась внутри flex
+  }
+
+  // Слой 1: внешний полукруг (48x48), вырезается через clip-path
+  &__coin-arc {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    z-index: 1;
+
+    // Разные формы для разных монет — через модификаторы
+    &--shape1 {
+      // Полукруг сверху-справа
+      clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+    }
+
+    &--shape2 {
+      // Полукруг снизу-справа (как на скрине)
+      clip-path: polygon(100% 0, 100% 100%, 0 100%, 50% 50%);
+    }
+
+    &--shape3 {
+      // Четверть круга справа сверху
+    }
+
+    &--shape4 {
+      // Полумесяц
+      clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%, 80% 50%);
+    }
+
+    &--shape5 {
+      // Три четверти круга
+      clip-path: polygon(50% 0, 100% 0, 100% 100%, 0 100%, 0 50%, 50% 50%);
+    }
+
+    &--shape6 {
+      // Дуга снизу
+      clip-path: polygon(0 50%, 100% 50%, 100% 100%, 0 100%);
+    }
+  }
+
+  // Слой 2: чёрный круг (32x32) — по центру
+  &__coin-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 32px;
+    height: 32px;
+    background: #1a1a1a;
+    border-radius: 50%;
+    z-index: 2;
+  }
+
+  // Слой 3: PNG иконка (24x24) — поверх всего
+  &__coin-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    z-index: 3;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 30px 15px;
+  }
+
+  &__title {
+    font-weight: 600;
+    font-size: 21px;
+    letter-spacing: -0.02em;
+    color: #141609;
+  }
+
+  &__activate-btn {
+    background: #e6e8eb;
+    border: none;
+    border-radius: 10px;
+    width: 192px;
+    height: 35px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    color: #2b2e32;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: #d1d5db;
+    }
+  }
+
+  &__table {
+    border-radius: 17px;
+    overflow: hidden;
+    background-color: #fff;
+    width: 893px;
+  }
+
+  // Шапка и строки — flex-контейнеры с одинаковыми отступами
+  &__table-head {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    font-size: 13px;
+    color: #59626d;
+    background: #fff;
+    border-bottom: 1px solid #f3f4f6;
+    padding-block: 17px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    padding-block: 11.5px;
+  }
+
+  &__table-head {
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: -0.01em;
+    color: #59626d;
+  }
+
+  &__head-col {
+    flex-shrink: 0;
+    text-transform: none;
+
+    &--coin {
+      width: 256px;
+      padding-left: 88px;
+    }
+
+    &--balance {
+      width: 130px;
+    }
+
+    &--price {
+      display: flex;
+      justify-content: end;
+      width: 100px;
+    }
+
+    &--change {
+      width: 405px;
+      padding-left: 82px;
+    }
+
+    &--actions {
+      flex: 1;
+    }
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__item {
+    border-top: 1px solid #f3f4f6;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: #fafafa;
+    }
+  }
+
+  // Колонки. Задаём ширину каждой через модификатор,
+  // чтобы шапка и строки совпадали по выравниванию
+  &__col {
+    flex-shrink: 0;
+    font-size: 14px;
+    color: #111827;
+
+    &--coin {
+      width: 257px;
+    }
+
+    &--balance {
+      width: 140px;
+    }
+
+    &--price {
+      width: 90px;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: -0.01em;
+      color: #141609;
+      display: flex;
+      justify-content: end;
+    }
+
+    &--change {
+      width: 18%;
+      padding-left: 82px;
+    }
+
+    &--actions {
+      width: 225px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 15px;
+    }
+  }
+
+  &__coin {
+    display: flex;
+    align-items: center;
+    gap: 21px;
+    padding-left: 20px;
+  }
+
+  &__coin-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__coin-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__coin-name {
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    color: #141609;
+  }
+
+  &__coin-wallets {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: -0.01em;
+    color: #59626d;
+  }
+
+  &__balance-fiat {
+    display: flex;
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    color: #141609;
+  }
+
+  &__balance-crypto {
+    display: flex;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: -0.01em;
+    color: #5c6570;
+  }
+
+  &__change {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: -0.01em;
+
+    &--up {
+      color: #136334;
+    }
+
+    &--down {
+      color: #dc2626;
+    }
+  }
+
+  &__receive-btn {
+    background: #e6e8eb;
+    border: none;
+    border-radius: 9px;
+    width: 78px;
+    height: 35px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    text-align: center;
+    color: #2b2e32;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background: #d1d5db;
+    }
+  }
+
+  &__arrow-btn {
+    width: 35px;
+    height: 35px;
+    background: #e6e8eb;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #111827;
+    transition: background 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      background: #d1d5db;
+    }
+  }
+}

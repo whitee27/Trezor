@@ -1,0 +1,225 @@
+/* =========================================
+   Переключатель длины фразы (12 / 18 / 20 / 24 / 33)
+   ========================================= */
+.import__length-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  background: transparent;
+}
+
+.import__length-btn {
+  border-radius: 9px;
+  width: 44px;
+  height: 35px;
+  border: none;
+  background: #e6e8eb;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: #2b2e32;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.import__length-btn:hover {
+  color: #5ad38e;
+}
+
+.import__length-btn--active,
+.import__length-btn[aria-selected="true"] {
+  background: #5ad38e;
+  color: #2b2e32;
+}
+
+.import__length-btn--active:hover,
+.import__length-btn[aria-selected="true"]:hover {
+  background: #4ade80;
+  color: #2b2e32;
+}
+
+/* =========================================
+   BLOCK: import
+   ========================================= */
+.import {
+  background-color: #ffffff;
+  padding: 23px 32px 32px 22px;
+  border-radius: 17px;
+  width: 790px;
+  height: 299px;
+  margin-bottom: 38px;
+
+  &__description {
+    padding-bottom: 34px;
+  }
+}
+
+/* =========================================
+   ELEMENT: import__field
+   Контейнер со слотами + позиционная база для подсказок
+   ========================================= */
+.import__field {
+  position: relative;          /* база для абсолютных подсказок */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 15px;               /* вертикальный + горизонтальный зазор между слотами */
+  align-items: center;
+  cursor: text;
+  height: 120px;
+}
+
+/* =========================================
+   ELEMENT: import__words (UL)
+   ========================================= */
+.import__words {
+  display: contents;           /* чтобы li вели себя как прямые flex-children */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================================
+   ELEMENT: import__word (LI — один слот)
+   ========================================= */
+.import__word {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 145%;
+  color: #141609;
+  /* фиксированная минимальная ширина чтобы пустые слоты выстраивались сеткой как на скрине */
+  min-width: 86px;
+}
+
+.import__word--empty {
+  color: #59626d;              /* пустые слоты — серая нумерация без значения */
+}
+
+/* Номер слова */
+.import__word-number {
+  color: #59626d;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* Текст самого слова */
+.import__word-value {
+  color: #141609;
+  outline: none;
+  caret-color: #5ad38e;
+  min-width: 1px;              /* чтобы caret был виден в пустом span при contenteditable */
+}
+
+/* Активный (редактируемый сейчас) слот */
+.import__word--active .import__word-value {
+  border-bottom: 1px solid #5ad38e;
+}
+
+/* =========================================
+   ELEMENT: import__suggestions (BIP-39 автокомплит)
+   position: absolute под полем ввода
+   ========================================= */
+.import__suggestions {
+  position: absolute;
+  left: 0;
+  /* Появляется ПОД блоком слотов. top задаётся динамически из JS,
+     но дефолт оставляем — на случай если JS не успел */
+  top: calc(100% + 36px);
+  z-index: 20;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  background: transparent;
+
+  max-width: 100%;
+}
+
+.import__suggestions[hidden] {
+  display: none;
+}
+
+/* Одна кнопка-подсказка */
+.import__suggestion {
+  height: 35px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: #f3f5f8;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: #2b2e32;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  border: none;
+}
+
+.import__suggestion:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+.import__suggestion:active {
+  background: #e5e7eb;
+}
+
+/* =========================================
+   Остальные элементы (paste / button) — без существенных правок
+   ========================================= */
+.import__paste-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 6px;
+  position: relative;
+  top: 40px;
+}
+
+.import__paste {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: #5ad38e;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px 4px;
+  transition: color 0.2s;
+}
+
+.import__paste:hover {
+  color: #22c55e;
+}
+
+.import__paste--pasted {
+  color: #22c55e;
+}
+
+.import__button {
+  border-radius: 13px;
+  width: 740px;
+  height: 51px;
+  background: #5ad38e;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+  color: #14231d;
+  cursor: pointer;
+  transition-duration: 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  position: relative;
+  top: 40px;
+}
+
+.import__button:hover {
+  background-color: #4ade80;
+}

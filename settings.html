@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+  />
+  <title>Trezor | Home</title>
+  <!-- ПРЕЛОАД САЙДБАРА: скрываем список аккаунтов до того как Sidebar.js его отрисует.
+       Это убирает "скачок" между захардкоженным списком в HTML и реальным из localStorage. -->
+  <style data-sidebar-preload>
+    .sidebar__list--alt { visibility: hidden; }
+    .sidebar__list--alt.is-rendered { visibility: visible; }
+  </style>
+
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/animations.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="preload" href="./fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/Inter-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./icons/logo-alt.svg" as="image" type="image/svg+xml">
+
+  <!-- Анимационные библиотеки -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+  <!-- Менеджеры валюты и адресов — подключаем РАНЬШЕ остальных -->
+  <script src="./scripts/CurrencyManager.js" defer></script>
+  <script src="./scripts/AddressFormatter.js" defer></script>
+
+  <script src="./scripts/DashboardChart.js" defer></script>
+  <script src="./scripts/Assets.js" defer></script>
+  <script src="./scripts/Data.js" defer></script>
+  <script src="./scripts/Sidebar.js" defer></script>
+  <script src="./scripts/AddAccountModal.js" defer></script>
+  <script src="./scripts/ReceiveModal.js" defer></script>
+  <script src="./scripts/Init.js" defer></script>
+  <script src="./scripts/Transactions.js" defer></script>
+  <script src="./scripts/NotificationsOverlay.js" defer></script>
+  <script src="./scripts/Settings.js" defer></script>
+  <script src="./scripts/CustomSelect.js" defer></script>
+  <script src="./scripts/DocsModal.js" defer></script>
+  <script src="./scripts/ReceiveOverlayRedirect.js" defer></script>
+
+  <script src="./scripts/Animations.js" defer></script>
+</head>
+<body class="body">
+<main class="main">
+  <section class="sidebar">
+    <img
+      class="sidebar__logo"
+      src="./icons/logo.svg"
+      alt="Ledger Logo"
+      width="130"
+      height="33"
+      loading="eager"
+    />
+    <div class="sidebar__block">
+      <ul class="sidebar__list">
+        <li class="sidebar__item" data-tip="Dashboard">
+          <a class="sidebar__link" href="index.html">
+                <span class="sidebar__button-inner">
+                  <svg class="sidebar__svg" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0.701301 8.18179L0.222081 7.66984C0.0804187 7.80238 0 7.98776 0 8.18179H0.701301ZM8.69332 0.701244L9.17535 0.191869C8.90582 -0.0629372 8.48481 -0.06411 8.21388 0.189293L8.69332 0.701244ZM16.5975 8.18179H17.2988C17.2988 7.98916 17.2195 7.80495 17.0795 7.6724L16.5975 8.18179ZM16.5975 16.8312H15.8962C15.8962 16.7021 16.0009 16.5974 16.1299 16.5974V17.2987V18C16.7754 18 17.2988 17.4766 17.2988 16.8312H16.5975ZM16.1299 17.2987V16.5974H11.1191V17.2987V18H16.1299V17.2987ZM11.1191 17.2987V16.5974C11.2482 16.5974 11.3529 16.7019 11.3529 16.8312H10.6516H9.95029C9.95029 17.4768 10.4737 18 11.1191 18V17.2987ZM10.6516 16.8312H11.3529V12.2559H10.6516H9.95029V16.8312H10.6516ZM10.6516 12.2559H11.3529C11.3529 11.4798 10.7238 10.8507 9.94795 10.8507V11.552V12.2533C9.94889 12.2533 9.94936 12.2533 9.94912 12.2533C9.94889 12.2533 9.94888 12.2533 9.94865 12.2533C9.94842 12.2531 9.94889 12.2533 9.94959 12.254C9.95029 12.2547 9.95052 12.2552 9.95052 12.2549C9.95052 12.2549 9.95029 12.2547 9.95029 12.2545C9.95029 12.2545 9.95029 12.2547 9.95029 12.2559H10.6516ZM9.94795 11.552V10.8507H7.38142V11.552V12.2533H9.94795V11.552ZM7.38142 11.552V10.8507C6.60555 10.8507 5.97625 11.4798 5.97625 12.2559H6.67755H7.37886C7.37886 12.2547 7.37908 12.2545 7.37908 12.2545C7.37908 12.2547 7.37886 12.2549 7.37886 12.2552C7.37886 12.2554 7.37885 12.2547 7.37978 12.254C7.38048 12.2533 7.38096 12.2531 7.38072 12.2533C7.38049 12.2533 7.38049 12.2533 7.38025 12.2533C7.38002 12.2533 7.3805 12.2533 7.38167 12.2533L7.38142 11.552ZM6.67755 12.2559H5.97625V16.8312H6.67755H7.37886V12.2559H6.67755ZM6.67755 16.8312H5.97625C5.97625 16.7021 6.08098 16.5974 6.21002 16.5974V17.2987V18C6.85569 18 7.37886 17.4766 7.37886 16.8312H6.67755ZM6.21002 17.2987V16.5974H1.16883V17.2987V18H6.21002V17.2987ZM1.16883 17.2987V16.5974C1.29787 16.5974 1.4026 16.7021 1.4026 16.8312H0.701301H0C0 17.4766 0.523404 18 1.16883 18V17.2987ZM0.701301 16.8312H1.4026V8.18179H0.701301H0V16.8312H0.701301ZM0.701301 8.18179L1.18052 8.69374L9.17254 1.21319L8.69332 0.701244L8.21388 0.189293L0.222081 7.66984L0.701301 8.18179ZM8.69332 0.701244L8.21107 1.21062L16.1154 8.69117L16.5975 8.18179L17.0795 7.6724L9.17535 0.191869L8.69332 0.701244ZM16.5975 8.18179H15.8962V16.8312H16.5975H17.2988V8.18179H16.5975Z" fill="#A0A4AC" />
+</svg>
+                </span>
+            Dashboard
+          </a>
+        </li>
+        <li class="sidebar__item" data-tip="Accounts">
+          <a class="sidebar__link" href="transactions.html">
+                <span class="sidebar__button-inner">
+                  <svg class="sidebar__svg" width="19" height="12" viewBox="0 0 19 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0.863281 6.9082H14.6816C14.8975 6.9082 15.1052 6.99382 15.2578 7.14551C15.4103 7.29716 15.4951 7.50348 15.4951 7.71777C15.495 7.93188 15.4101 8.13752 15.2578 8.28906C15.1052 8.44075 14.8975 8.52637 14.6816 8.52637H2.82715L2.91309 8.61133L4.89258 10.5791V10.5801C5.02219 10.7135 5.1017 10.8862 5.11816 11.0693L5.12109 11.1484C5.11922 11.3603 5.03361 11.563 4.88281 11.7129C4.73198 11.8629 4.52788 11.9484 4.31445 11.9502C4.12774 11.9518 3.94679 11.8897 3.80176 11.7754L3.74219 11.7227L0.288086 8.28906C0.174352 8.17595 0.0967886 8.03178 0.0654297 7.875C0.0340759 7.71824 0.0507924 7.55589 0.112305 7.4082C0.173818 7.26054 0.27742 7.13381 0.411133 7.04492C0.544858 6.95606 0.702386 6.90828 0.863281 6.9082ZM14.6855 0.0498047C14.8723 0.0482121 15.0532 0.110345 15.1982 0.224609L15.2578 0.277344L18.7119 3.71094C18.8256 3.82405 18.9032 3.96822 18.9346 4.125C18.9659 4.28176 18.9492 4.44411 18.8877 4.5918C18.8262 4.73946 18.7226 4.86619 18.5889 4.95508C18.4551 5.04394 18.2976 5.09172 18.1367 5.0918H4.31836C4.10247 5.0918 3.89476 5.00618 3.74219 4.85449C3.58974 4.70284 3.50488 4.49652 3.50488 4.28223C3.50501 4.06812 3.58986 3.86248 3.74219 3.71094C3.89476 3.55925 4.10247 3.47363 4.31836 3.47363H16.1729L16.0869 3.38867L14.1064 1.41992H14.1074C13.9593 1.2674 13.8771 1.06346 13.8789 0.851562C13.8808 0.639667 13.9664 0.437044 14.1172 0.287109C14.268 0.137147 14.4721 0.0516486 14.6855 0.0498047Z" fill="#A0A4AC" stroke="#EDEFF2" stroke-width="0.1" />
+                  </svg>
+                </span>
+            Transactions
+          </a>
+        </li>
+        <li class="sidebar__item" data-tip="Market">
+          <a class="sidebar__link" href="market.html">
+                <span class="sidebar__button-inner">
+                  <svg class="sidebar__svg" width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M8.30401 6.94196C11.2317 7.45225 13.5478 9.76834 14.058 12.696C17.0955 12.622 19.5349 10.1367 19.5349 7.0814C19.5349 3.97945 17.0205 1.46512 13.9186 1.46512C10.8633 1.46512 8.37804 3.90448 8.30401 6.94196ZM6.83721 7.0814C6.83721 3.17032 10.0075 0 13.9186 0C17.8297 0 21 3.17032 21 7.0814C21 10.9925 17.8297 14.1628 13.9186 14.1628C13.7281 14.1628 13.532 14.1517 13.3677 14.142C13.0025 14.1205 12.7092 13.833 12.6804 13.4683C12.4645 10.7312 10.2688 8.53546 7.53171 8.3196C7.16704 8.29084 6.87948 7.99746 6.85799 7.63232C6.84834 7.46803 6.83721 7.2719 6.83721 7.0814Z" fill="#A0A4AC" />
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M7.0814 8.30233C3.97945 8.30233 1.46512 10.8167 1.46512 13.9186C1.46512 15.7838 2.37993 17.4432 3.78152 18.4642C4.10854 18.7023 4.18054 19.1606 3.94237 19.4876C3.70417 19.8146 3.24596 19.8866 2.9189 19.6484C1.15588 18.3642 0 16.2729 0 13.9186C0 10.0075 3.17032 6.83721 7.0814 6.83721C7.2719 6.83721 7.46803 6.84834 7.63232 6.85799L7.64689 6.85901C11.1023 7.13152 13.8685 9.8977 14.141 13.3531L14.142 13.3677C14.1517 13.532 14.1628 13.7281 14.1628 13.9186C14.1628 17.8297 10.9925 21 7.0814 21C6.67683 21 6.34884 20.672 6.34884 20.2674C6.34884 19.8629 6.67683 19.5349 7.0814 19.5349C10.1833 19.5349 12.6977 17.0205 12.6977 13.9186C12.6977 13.7791 12.6895 13.6262 12.6799 13.4612C12.461 10.7297 10.2703 8.53905 7.53879 8.32014C7.37383 8.31045 7.22087 8.30233 7.0814 8.30233Z" fill="#A0A4AC" />
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M7.0814 10.7442C7.34992 10.7442 7.59692 10.8911 7.72511 11.1271L8.48115 12.5189L9.87293 13.2749C10.1089 13.4031 10.2558 13.6501 10.2558 13.9186C10.2558 14.1871 10.1089 14.4341 9.87293 14.5623L8.48115 15.3184L7.72511 16.7101C7.59692 16.9461 7.34992 17.093 7.0814 17.093C6.81287 17.093 6.56587 16.9461 6.43768 16.7101L5.68164 15.3184L4.28986 14.5623C4.05388 14.4341 3.90698 14.1871 3.90698 13.9186C3.90698 13.6501 4.05388 13.4031 4.28986 13.2749L5.68164 12.5189L6.43768 11.1271C6.56587 10.8911 6.81287 10.7442 7.0814 10.7442ZM7.0814 13.0114L6.86557 13.4087C6.79802 13.5331 6.69589 13.6352 6.57153 13.7028L6.17423 13.9186L6.57153 14.1344C6.69589 14.202 6.79802 14.3041 6.86557 14.4285L7.0814 14.8258L7.29722 14.4285C7.36477 14.3041 7.4669 14.202 7.59126 14.1344L7.98856 13.9186L7.59126 13.7028C7.4669 13.6352 7.36477 13.5331 7.29722 13.4087L7.0814 13.0114Z" fill="#A0A4AC" />
+                  </svg>
+                </span>
+            Market
+          </a>
+        </li>
+        <li class="sidebar__item" data-tip="Tax Reports">
+          <a class="sidebar__link" href="reports.html">
+                <span class="sidebar__button-inner">
+                  <svg class="sidebar__svg" width="16" height="22" viewBox="0 0 16 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13.2341 2.31708H10.9603C10.7924 1.65428 10.4108 1.0668 9.87573 0.647261C9.34065 0.227723 8.68253 0 8.00514 0C7.32775 0 6.66962 0.227723 6.13454 0.647261C5.59946 1.0668 5.21787 1.65428 5.04992 2.31708H2.76594C2.03362 2.3169 1.33113 2.61012 0.81259 3.13241C0.294053 3.6547 0.00181777 4.3634 0 5.10304V19.214C0.00181583 19.9537 0.29405 20.6624 0.812588 21.1847C1.33113 21.707 2.03362 22.0002 2.76594 22H13.2341C13.9664 22.0002 14.6689 21.707 15.1874 21.1847C15.7059 20.6624 15.9982 19.9537 16 19.214V5.10304C15.9982 4.3634 15.7059 3.6547 15.1874 3.13241C14.6689 2.61012 13.9664 2.3169 13.2341 2.31708ZM8 1.47952C8.20541 1.47896 8.40892 1.51937 8.59883 1.59844C8.78874 1.67751 8.96132 1.79368 9.10666 1.94028C9.25201 2.08689 9.36726 2.26104 9.4458 2.45274C9.52434 2.64444 9.56462 2.84992 9.56434 3.05739C9.56405 3.26485 9.5232 3.47022 9.44413 3.6617C9.36507 3.85318 9.24934 4.02701 9.10359 4.1732C8.95784 4.31939 8.78494 4.43508 8.59481 4.51361C8.40468 4.59215 8.20107 4.63199 7.99566 4.63085C5.90525 4.66403 5.92174 1.44304 8 1.47952ZM14.5302 19.214C14.5288 19.5601 14.3916 19.8915 14.1486 20.1355C13.9056 20.3795 13.5767 20.5161 13.2341 20.5155H2.76594C2.4233 20.5161 2.0944 20.3795 1.85141 20.1355C1.60842 19.8915 1.47119 19.5601 1.46981 19.214V5.10304C1.47119 4.75698 1.60842 4.4256 1.85141 4.18161C2.0944 3.93762 2.4233 3.80094 2.76594 3.80157H5.03741C5.75909 6.86289 10.2364 6.8574 10.9604 3.80157H13.2341C13.5767 3.80094 13.9056 3.93762 14.1486 4.18161C14.3916 4.4256 14.5288 4.75698 14.5302 5.10304V19.214ZM8 2.31572C8.1905 2.32239 8.371 2.40351 8.50343 2.54198C8.63587 2.68045 8.70989 2.86545 8.70989 3.05797C8.70989 3.25049 8.63587 3.43549 8.50343 3.57396C8.371 3.71243 8.1905 3.79355 8 3.80021C7.8095 3.79355 7.629 3.71243 7.49657 3.57396C7.36413 3.43549 7.29011 3.25049 7.29011 3.05797C7.29011 2.86545 7.36413 2.68045 7.49657 2.54198C7.629 2.40351 7.8095 2.32239 8 2.31572ZM6.49859 10.9482L8.46217 8.9654C8.60089 8.83074 8.78636 8.75639 8.97876 8.75832C9.17116 8.76025 9.35514 8.8383 9.49118 8.97572C9.62723 9.11314 9.7045 9.29896 9.7064 9.49328C9.70829 9.68759 9.63466 9.87492 9.50132 10.015L7.53778 11.9978C7.39907 12.1325 7.21358 12.2069 7.02116 12.205C6.82874 12.2031 6.64474 12.125 6.50867 11.9876C6.3726 11.8502 6.29532 11.6643 6.29344 11.47C6.29155 11.2757 6.36521 11.0883 6.49859 10.9482ZM9.67742 11.4336C9.86793 11.4403 10.0484 11.5214 10.1809 11.6599C10.3133 11.7983 10.3873 11.9833 10.3873 12.1758C10.3873 12.3684 10.3133 12.5534 10.1809 12.6918C10.0484 12.8303 9.86793 12.9114 9.67742 12.9181C9.48692 12.9114 9.30643 12.8303 9.17399 12.6918C9.04156 12.5534 8.96755 12.3684 8.96755 12.1758C8.96755 11.9833 9.04157 11.7983 9.17401 11.6598C9.30644 11.5214 9.48692 11.4403 9.67742 11.4336ZM6.32255 8.04518C6.51306 8.05184 6.69355 8.13296 6.82599 8.27143C6.95842 8.4099 7.03244 8.5949 7.03244 8.78742C7.03244 8.97994 6.95842 9.16494 6.82599 9.30341C6.69355 9.44188 6.51306 9.523 6.32255 9.52967C6.13205 9.523 5.95155 9.44188 5.81912 9.30341C5.68669 9.16494 5.61267 8.97994 5.61267 8.78742C5.61267 8.5949 5.68669 8.4099 5.81912 8.27143C5.95155 8.13296 6.13205 8.05184 6.32255 8.04518ZM13.2097 14.7667C13.2097 14.8642 13.1907 14.9607 13.1538 15.0508C13.1168 15.1408 13.0627 15.2227 12.9945 15.2916C12.9262 15.3605 12.8452 15.4152 12.756 15.4525C12.6668 15.4898 12.5713 15.509 12.4747 15.5089H3.52525C3.33034 15.5089 3.14341 15.4307 3.00559 15.2915C2.86777 15.1523 2.79034 14.9636 2.79034 14.7667C2.79034 14.5698 2.86777 14.3811 3.00559 14.2419C3.14341 14.1027 3.33034 14.0245 3.52525 14.0245H12.4747C12.5713 14.0244 12.6668 14.0436 12.756 14.0809C12.8452 14.1182 12.9262 14.1729 12.9945 14.2418C13.0627 14.3107 13.1169 14.3926 13.1538 14.4826C13.1907 14.5727 13.2097 14.6692 13.2097 14.7667ZM13.2097 17.358C13.2097 17.4555 13.1907 17.552 13.1538 17.6421C13.1168 17.7322 13.0627 17.814 12.9945 17.8829C12.9262 17.9519 12.8452 18.0065 12.756 18.0438C12.6668 18.0811 12.5713 18.1003 12.4747 18.1003H3.52525C3.33034 18.1003 3.14341 18.0221 3.00559 17.8829C2.86777 17.7437 2.79034 17.5549 2.79034 17.358C2.79034 17.1612 2.86777 16.9724 3.00559 16.8332C3.14341 16.694 3.33034 16.6158 3.52525 16.6158H12.4747C12.5713 16.6158 12.6668 16.6349 12.756 16.6722C12.8452 16.7095 12.9262 16.7642 12.9945 16.8331C13.0627 16.9021 13.1169 16.9839 13.1538 17.074C13.1907 17.164 13.2097 17.2606 13.2097 17.358Z" fill="#A0A4AC" />
+                  </svg>
+                </span>
+            Tax Reports
+          </a>
+        </li>
+        <li class="sidebar__item sidebar__item--alt is-active" data-tip="Settings">
+          <a class="sidebar__link sidebar__link--alt is-active" href="#">
+                <span class="sidebar__button-inner">
+                  <svg width="21" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7.99518 6.29241C10.0627 5.05194 12.7603 5.69643 14.0204 7.73203C15.2802 9.7674 14.6253 12.423 12.5578 13.6635C10.4902 14.9037 7.79267 14.259 6.53282 12.2234C5.27298 10.188 5.92764 7.53265 7.99518 6.29241ZM8.74167 7.49828C7.3508 8.33272 6.91037 10.1193 7.75775 11.4885C8.60538 12.858 10.4202 13.2918 11.8113 12.4574C13.2022 11.6229 13.6428 9.83613 12.7952 8.4669C11.9476 7.09744 10.1328 6.66385 8.74167 7.49828Z" fill="#A0A4AC" />
+                    <path d="M6.83995 18.5795L4.4489 17.2849C3.99843 17.0432 3.96807 16.9233 3.96807 14.9821C3.96807 12.6949 3.88581 12.7307 2.65179 12.427C0.738953 11.9563 0.738953 11.6032 0.738953 11.0147C0.738953 10.0732 0.738953 9.67586 0.738953 8.66089C0.738953 8.19012 0.738953 7.71935 2.65179 7.24858C3.89825 7.00308 4.09025 7.04568 3.96807 4.45645C3.87673 2.5176 3.96806 2.47523 4.2098 2.338C5.13107 1.81427 6.03226 1.39388 6.86721 0.919343C7.20913 0.724916 7.28134 0.683954 8.65189 2.07931C9.60807 3.05309 10.7338 2.96271 11.6405 2.02658C13.0053 0.617105 12.9747 0.617569 13.4283 0.860957L16.2846 2.338C16.7468 2.58609 16.7628 2.50865 16.7628 4.45645C16.7628 6.92799 16.6244 6.82206 17.8261 7.17702C19.739 7.64779 19.739 8.08066 19.739 8.58933V10.9432C19.739 11.4561 19.739 11.8847 17.8261 12.3555C16.6301 12.7088 16.7628 12.8126 16.7628 14.9821C16.7628 17.1672 16.7628 17.2183 16.0455 17.5713C15.3282 17.9247 14.4913 18.2264 13.5779 18.6802C13.5779 18.6802 13.1638 18.9156 11.7933 17.5203C10.9341 16.6456 9.61667 16.7164 8.77479 17.5713C7.40926 18.9582 7.28947 18.8323 6.83995 18.5795Z" stroke="#A0A4AC" stroke-width="1.47761" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+            Settings
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="sidebar__header">
+      <label class="sidebar__search" for="sidebar-search">
+        <svg class="sidebar__search-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13.8674 13.2383L10.2528 9.68154C11.1994 8.65315 11.781 7.29309 11.781 5.79648C11.7805 2.59497 9.14346 0 5.89025 0C2.63704 0 0 2.59497 0 5.79648C0 8.99799 2.63704 11.593 5.89025 11.593C7.29586 11.593 8.58505 11.1068 9.5977 10.2985L13.2264 13.8694C13.4032 14.0435 13.6902 14.0435 13.867 13.8694C14.0443 13.6952 14.0443 13.4125 13.8674 13.2383ZM5.89025 10.7011C3.13768 10.7011 0.906298 8.50526 0.906298 5.79648C0.906298 3.08771 3.13768 0.891823 5.89025 0.891823C8.64284 0.891823 10.8742 3.08771 10.8742 5.79648C10.8742 8.50526 8.64284 10.7011 5.89025 10.7011Z" fill="#141609" />
+        </svg>
+        <input
+          id="sidebar-search"
+          class="sidebar__input"
+          type="text"
+          placeholder="Accounts"
+          autocomplete="off"
+        />
+      </label>
+      <button class="sidebar__add" type="button" aria-label="Add account" data-js-add-account>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5.42127 12V0H6.57873V12H5.42127ZM0 6.5832V5.4168H12V6.5832H0Z" fill="#858E98" />
+        </svg>
+      </button>
+    </div>
+
+    <ul class="sidebar__list sidebar__list--alt">
+      <li class="account">
+      <span class="account__icon account__icon--btc">
+        <img
+          class="account__image"
+          src='./icons/assets/bitcoin.png'
+          alt='Bitcoin'
+          width='24'
+          height='24'
+          loading='lazy'
+        />
+      </span>
+        <div class="account__info">
+          <p class="account__name">Bitcoin #1</p>
+          <p class="account__amount">0.0006036 BTC</p>
+        </div>
+        <p class="account__price" data-currency-amount="46">$46</p>
+      </li>
+
+      <li class="account">
+      <span class="account__icon account__icon--eth">
+        <img
+          class="account__image"
+          src='./icons/assets/ethereum.png'
+          alt='Ethereum'
+          width='24'
+          height='24'
+          loading='lazy'
+        />
+      </span>
+        <div class="account__info">
+          <p class="account__name">Ethereum #1</p>
+          <p class="account__amount">0.01528094... ETH</p>
+        </div>
+        <p class="account__price" data-currency-amount="36">$36</p>
+      </li>
+
+      <li class="account">
+      <span class="account__icon account__icon--pol">
+        <img
+          class="account__image"
+          src='./icons/assets/polygon.png'
+          alt='Polygon'
+          width='24'
+          height='24'
+          loading='lazy'
+        />
+      </span>
+        <div class="account__info">
+          <p class="account__name">Polygon PoS #1</p>
+          <p class="account__amount">0 POL</p>
+        </div>
+        <p class="account__price" data-currency-amount="0">$0</p>
+      </li>
+
+      <li class="account">
+      <span class="account__icon account__icon--arb">
+        <img
+          class="account__image"
+          src='./icons/assets/arbitrum.png'
+          alt='Arbitrum'
+          width='24'
+          height='24'
+          loading='lazy'
+        />
+      </span>
+        <div class="account__info">
+          <p class="account__name">Arbitrum One #1</p>
+          <p class="account__amount">0 ETH</p>
+        </div>
+        <p class="account__price" data-currency-amount="0">$0</p>
+      </li>
+
+      <li class="account">
+      <span class="account__icon account__icon--base">
+        <img
+          class="account__image"
+          src='./icons/assets/base.png'
+          alt='Base'
+          width='24'
+          height='24'
+          loading='lazy'
+        />
+      </span>
+        <div class="account__info">
+          <p class="account__name">Base #1</p>
+          <p class="account__amount">0 ETH</p>
+        </div>
+        <p class="account__price" data-currency-amount="0">$0</p>
+      </li>
+
+      <li class="account">
+      <span class="account__icon account__icon--op">
+        <img
+          class="account__image"
+          src='./icons/assets/optimism.png'
+          alt='Oprimism'
+          width='24'
+          height='24'
+          loading='lazy'
+        />
+      </span>
+        <div class="account__info">
+          <p class="account__name">Oprimism #1</p>
+          <p class="account__amount">0 ETH</p>
+        </div>
+        <p class="account__price" data-currency-amount="0">$0</p>
+      </li>
+    </ul>
+  </section>
+  <div class="content">
+    <section class="dashboard">
+      <div class="dashboard__header">
+        <h1 class="dashboard__title">Settings</h1>
+        <div class="dashboard__actions">
+          <button class="dashboard__notifications-button" type="button" data-js-notifications-button aria-label="Notifications">
+            <svg width="19" height="20" viewBox="0 0 19 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5.74853 15.7635H1.29308C0.891859 15.7635 0.644316 15.333 0.851372 14.9951L1.02103 14.7175C1.98772 13.1385 2.49827 11.3309 2.49827 9.4881C2.49802 8.71207 2.49802 7.86886 2.49802 6.92323C2.49802 3.52681 5.5327 0.773561 9.27597 0.773561C13.0192 0.773561 16.0539 3.52681 16.0539 6.92323C16.0539 7.56971 16.0539 8.48846 16.0539 9.48632C16.0539 11.3299 16.565 13.1388 17.5324 14.7182L17.7018 14.9948C17.9089 15.3328 17.6614 15.7635 17.2601 15.7635H12.8049M5.74853 15.7635H12.8049M5.74853 15.7635C5.74853 17.4258 7.11928 18.7736 8.81002 18.7736H9.74345C11.4342 18.7736 12.8049 17.4258 12.8049 15.7635" stroke="#A0A4AC" stroke-width="1.54712" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button class="dashboard__receive-button" type="button" data-js-receive-button>
+            <svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4.38268 0.63637L4.38268 11.8276L1.07455 8.45926C1.0169 8.39848 0.947935 8.35 0.871683 8.31665C0.79543 8.2833 0.713418 8.26575 0.630431 8.26501C0.547444 8.26428 0.465144 8.28038 0.388334 8.31238C0.311523 8.34437 0.241741 8.39163 0.183058 8.45138C0.124375 8.51113 0.0779668 8.58218 0.0465412 8.66039C0.0151157 8.73859 -0.000697763 8.82239 2.33755e-05 8.90689C0.000744515 8.99138 0.017986 9.07489 0.0507416 9.15253C0.0834972 9.23017 0.131111 9.30039 0.190805 9.35909L4.56581 13.8137C4.68301 13.933 4.84195 14 5.00768 14C5.17341 14 5.33235 13.933 5.44956 13.8137L9.82456 9.35909C9.93841 9.23907 10.0014 9.07832 9.99998 8.91147C9.99855 8.74461 9.93282 8.585 9.81694 8.46702C9.70106 8.34903 9.5443 8.2821 9.38043 8.28065C9.21656 8.2792 9.05868 8.34334 8.94081 8.45926L5.63268 11.8276L5.63268 0.636369C5.63268 0.467594 5.56683 0.305731 5.44962 0.186388C5.33241 0.0670459 5.17344 -2.26138e-07 5.00768 -2.18893e-07C4.84192 -2.11647e-07 4.68295 0.067046 4.56574 0.186388C4.44853 0.305731 4.38268 0.467594 4.38268 0.63637Z" fill="#14231D" />
+            </svg>
+            Receive
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="settings">
+      <!-- Таб-меню -->
+      <div class="settings__tabs">
+        <button class="settings__tab settings__tab--active" data-tab="application" type="button">
+          Application
+        </button>
+        <button class="settings__tab" data-tab="about" type="button">
+          About
+        </button>
+      </div>
+
+      <!-- Контент таба Application -->
+      <div class="settings__panel settings__panel--active" data-panel="application">
+
+        <!-- Группа: Application -->
+        <div class="settings__group">
+          <div class="settings__group-title">
+            <svg class="settings__group-icon" width="20" height="19" viewBox="0 0 20 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4.14663 4.13309H8.93884V3.08514C8.93884 1.73469 10.0375 0.639938 11.3934 0.639938C12.7492 0.639938 13.8479 1.73469 13.8479 3.08514V4.13309H18.6401V8.67419H17.2375C16.0103 8.67419 15.0168 9.66461 15.0168 10.8865C15.0168 12.1084 16.0103 13.0988 17.2375 13.0988H18.6401V17.6399H4.14663V13.0988H2.86092C1.63364 13.0988 0.640137 12.1084 0.640137 10.8865C0.640137 9.66461 1.63364 8.67419 2.86092 8.67419H4.14663V4.13309Z" stroke="#141609" stroke-width="1.27987" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <span>Application</span>
+          </div>
+
+          <div class="settings__card">
+            <!-- Строка с селектом -->
+            <div class="settings__row">
+              <div class="settings__row-info">
+                <h3 class="settings__row-title">Primary fiat</h3>
+                <p class="settings__row-desc">Display fiat values in your preferred currency.</p>
+              </div>
+              <div class="settings__row-control">
+                <div class="settings__select" data-select="fiat">
+                  <button class="settings__select-trigger" type="button">
+                    <span class="settings__select-value">US Dollar - USD ($)</span>
+                    <svg class="settings__select-arrow"  width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M5.3902 5.83709L9.84025 1.29221C9.94325 1.1871 10 1.04677 10 0.897152C10 0.74753 9.94325 0.607207 9.84025 0.50209L9.51261 0.167391C9.29911 -0.0503999 8.95212 -0.0503999 8.73895 0.167391L5.00207 3.98384L1.26105 0.163156C1.15804 0.0580384 1.02072 -3.92497e-07 0.874302 -3.98897e-07C0.727717 -4.05304e-07 0.590401 0.0580384 0.487312 0.163156L0.159754 0.497855C0.0567474 0.603055 -3.24905e-08 0.743295 -3.90307e-08 0.892917C-4.55709e-08 1.04254 0.0567474 1.18286 0.159754 1.28798L4.61386 5.83709C4.7172 5.94246 4.85516 6.00033 5.00183 6C5.14906 6.00033 5.28695 5.94246 5.3902 5.83709Z" fill="#59626D"/>
+                    </svg>
+                  </button>
+                  <ul class="settings__select-list">
+                    <li class="settings__select-option settings__select-option--selected" data-value="USD">US Dollar - USD ($)</li>
+                    <li class="settings__select-option" data-value="EUR">Euro - EUR (€)</li>
+                    <li class="settings__select-option" data-value="GBP">British Pound - GBP (£)</li>
+                    <li class="settings__select-option" data-value="JPY">Japanese Yen - JPY (¥)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings__row">
+              <div class="settings__row-info">
+                <h3 class="settings__row-title">Address display</h3>
+                <p class="settings__row-desc">Display address continuous (bc1n-oaep....049n3z)
+                  <br> or spaced (bc1w bnro ... p32d 3d).</p>
+              </div>
+              <div class="settings__row-control">
+                <div class="settings__select" data-select="address">
+                  <button class="settings__select-trigger" type="button">
+                    <span class="settings__select-value">Continuous</span>
+                    <svg class="settings__select-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M5.3902 5.83709L9.84025 1.29221C9.94325 1.1871 10 1.04677 10 0.897152C10 0.74753 9.94325 0.607207 9.84025 0.50209L9.51261 0.167391C9.29911 -0.0503999 8.95212 -0.0503999 8.73895 0.167391L5.00207 3.98384L1.26105 0.163156C1.15804 0.0580384 1.02072 -3.92497e-07 0.874302 -3.98897e-07C0.727717 -4.05304e-07 0.590401 0.0580384 0.487312 0.163156L0.159754 0.497855C0.0567474 0.603055 -3.24905e-08 0.743295 -3.90307e-08 0.892917C-4.55709e-08 1.04254 0.0567474 1.18286 0.159754 1.28798L4.61386 5.83709C4.7172 5.94246 4.85516 6.00033 5.00183 6C5.14906 6.00033 5.28695 5.94246 5.3902 5.83709Z" fill="#59626D"/>
+                    </svg>
+                  </button>
+                  <ul class="settings__select-list">
+                    <li class="settings__select-option settings__select-option--selected" data-value="continuous">Continuous</li>
+                    <li class="settings__select-option" data-value="spaced">Spaced</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Строки с тогглами -->
+            <div class="settings__row">
+              <div class="settings__row-info">
+                <h3 class="settings__row-title">Market Performance Widget</h3>
+                <p class="settings__row-desc">Enable this feature to view the top gainers and losers
+                  <br> over selected timeframes on the portfolio page.</p>
+              </div>
+              <div class="settings__row-control">
+                <label class="settings__toggle">
+                  <input type="checkbox" class="settings__toggle-input">
+                  <span class="settings__toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="settings__row">
+              <div class="settings__row-info">
+                <h3 class="settings__row-title">Bug Reports</h3>
+                <p class="settings__row-desc">Automatically send reports to help Trezor improve its
+                  <br> products.</p>
+              </div>
+              <div class="settings__row-control">
+                <label class="settings__toggle">
+                  <input type="checkbox" class="settings__toggle-input" checked>
+                  <span class="settings__toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="settings__row">
+              <div class="settings__row-info">
+                <h3 class="settings__row-title">Analytics</h3>
+                <p class="settings__row-desc">Enable Trezor to collect app usage data to help measure Trezor Suite's
+                  <br> performance and enhance both the app and your experience.</p>
+              </div>
+              <div class="settings__row-control">
+                <label class="settings__toggle">
+                  <input type="checkbox" class="settings__toggle-input">
+                  <span class="settings__toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Группа: Security -->
+        <div class="settings__group">
+          <div class="settings__group-title">
+            <svg class="settings__group-icon" width="18" height="19" viewBox="0 0 18 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5.11205 8.31165L7.47825 10.8428L12.774 5.32031M0.718262 1.18998C0.718262 0.929968 0.925597 0.718262 1.18024 0.718262H16.2563C16.5109 0.718262 16.7183 0.929968 16.7183 1.18998V6.05206C16.7183 11.2225 13.5904 15.8544 8.85801 17.6906C8.76787 17.7275 8.66866 17.7275 8.57852 17.6906C3.84612 15.8544 0.718262 11.2225 0.718262 6.05206V1.18998Z" stroke="#141609" stroke-width="1.43662" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Security</span>
+          </div>
+
+          <div class="settings__card">
+            <div class="settings__row">
+              <div class="settings__row-info">
+                <h3 class="settings__row-title">MEV protection</h3>
+                <p class="settings__row-desc">Stay safe and secure fair prices by preventing others from
+                  <br> interfering with your transactions. <br> Available on Ethereum, BNB Smart Chain, Arbitrum One,
+                  <br> and Base.</p>
+              </div>
+              <div class="settings__row-control">
+                <label class="settings__toggle">
+                  <input type="checkbox" class="settings__toggle-input">
+                  <span class="settings__toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Группа: Wallet backup -->
+        <div class="settings__group">
+          <div class="settings__group-title">
+            <svg class="settings__group-icon" width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.58435 7.28003C7.83905 7.02748 8.247 7.02748 8.5017 7.28003C8.75425 7.53257 8.75425 7.94268 8.5017 8.19522L6.7447 9.95009L9.04781 12.2532L10.8026 10.4983C11.0552 10.2458 11.4653 10.2458 11.7178 10.4983C11.9704 10.7508 11.9725 11.1609 11.7178 11.4135L9.963 13.1684L11.6358 14.8412L11.6596 14.8649C11.8884 15.1196 11.8819 15.5125 11.6358 15.7564C11.3919 16.0024 10.9991 16.0089 10.7444 15.7801L10.7206 15.7564L9.96084 14.9966L7.2131 17.7443C6.45547 18.5041 5.22512 18.5041 4.46534 17.7443L3.31704 16.596L1.1046 18.8106C0.852057 19.0631 0.441948 19.0631 0.189406 18.8106C-0.0631355 18.5559 -0.0631355 18.1458 0.189406 17.8932L2.40185 15.6808L1.25355 14.5325C0.495922 13.7749 0.495922 12.5446 1.25355 11.7848L4.00128 9.03706L3.2415 8.27943C2.98895 8.02473 2.98895 7.61462 3.2415 7.36207C3.49404 7.10953 3.90415 7.10953 4.15669 7.36207L5.82951 9.03489L7.58435 7.28003ZM2.16874 12.7C1.9162 12.9547 1.9162 13.3648 2.16874 13.6173L5.38269 16.8291C5.63523 17.0817 6.04537 17.0817 6.29791 16.8291L9.04564 14.0814L4.91648 9.95441L2.16874 12.7ZM17.8932 0.189406C18.1458 -0.0631355 18.5559 -0.0631355 18.8106 0.189406C19.0631 0.441948 19.0631 0.85211 18.8106 1.10465L16.5658 3.34729L17.7141 4.49561C18.4739 5.25539 18.4739 6.48572 17.7141 7.24335L14.921 10.0364L15.6808 10.7962L15.7045 10.8199C15.9333 11.0746 15.9269 11.4675 15.6808 11.7135C15.4369 11.9575 15.0441 11.964 14.7894 11.7352L14.7656 11.7135L7.28648 4.23444C7.03394 3.9819 7.03394 3.57179 7.28648 3.31709C7.53902 3.06455 7.94913 3.06455 8.20167 3.31709L8.96146 4.07683L11.7545 1.28377C12.5143 0.526144 13.7446 0.526144 14.5023 1.28377L15.6506 2.43209L17.8932 0.189406ZM13.5871 2.19896C13.3345 1.94642 12.9244 1.94642 12.6719 2.19896L9.87665 4.99418L14.0058 9.12121L16.7989 6.32816C17.0514 6.07561 17.0514 5.6655 16.7989 5.4108L13.5871 2.19896Z" fill="#141609" />
+            </svg>
+            <span>Wallet backup</span>
+          </div>
+
+          <div class="settings__card">
+            <div class="settings__row">
+              <div class="settings__row-info">
+                <h3 class="settings__row-title">Check backup</h3>
+                <p class="settings__row-desc">View your 20-word recovery seed phrase. Keep it secret.</p>
+              </div>
+              <div class="settings__row-control">
+                <button class="settings__btn settings__btn--success" type="button">View</button>
+              </div>
+            </div>
+
+            <div class="settings__row">
+              <div class="settings__row-info">
+                <h3 class="settings__row-title">Delete wallet</h3>
+                <p class="settings__row-desc">Wipe your device and delete all data. You will need your
+                  <br> recovery seed to restore it later.</p>
+              </div>
+              <div class="settings__row-control">
+                <button class="settings__btn settings__btn--danger" type="button">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Группа: Experimental -->
+        <div class="settings__group">
+          <div class="settings__group-title">
+            <svg class="settings__group-icon" width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6.55952 0C8.18357 0 9.5 1.34854 9.5 3.0122C9.5 4.02939 9.0069 4.93073 8.25142 5.47524L8.8893 6.9767C9.0137 6.96048 9.14262 6.95122 9.27381 6.95122C10.398 6.95122 11.3729 7.59768 11.8682 8.54537L13.1552 8.12596C13.1326 7.97072 13.119 7.81085 13.119 7.64634C13.119 5.98268 14.4355 4.63415 16.0595 4.63415C17.6836 4.63415 19 5.98268 19 7.64634C19 9.31 17.6836 10.6585 16.0595 10.6585C15.0801 10.6585 14.2138 10.1673 13.68 9.41427L12.2143 9.89157C12.2143 9.91706 12.2143 9.94024 12.2143 9.96342C12.2143 10.3759 12.1329 10.7674 11.9881 11.1266L14.0283 12.8829C14.5576 12.3662 15.2724 12.0488 16.0595 12.0488C17.6836 12.0488 19 13.3973 19 15.061C19 16.7246 17.6836 18.0732 16.0595 18.0732C14.4355 18.0732 13.119 16.7246 13.119 15.061C13.119 14.7088 13.1779 14.3728 13.2864 14.06L11.1851 12.2527C10.6717 12.7022 10.0044 12.9756 9.27381 12.9756C8.62012 12.9756 8.0162 12.7578 7.52763 12.3871L5.48512 14.4794C5.73619 14.9219 5.88095 15.4387 5.88095 15.9878C5.88095 17.6515 4.56452 19 2.94048 19C1.31643 19 0 17.6515 0 15.9878C0 14.3241 1.31643 12.9756 2.94048 12.9756C3.53536 12.9756 4.08952 13.1563 4.55322 13.4691L6.64774 11.3212C6.44643 10.9134 6.33333 10.4523 6.33333 9.96342C6.33333 8.92768 6.84225 8.01476 7.62034 7.47256L6.99156 5.99195C6.84906 6.0128 6.70655 6.02439 6.55952 6.02439C4.93548 6.02439 3.61905 4.67585 3.61905 3.0122C3.61905 1.34854 4.93548 0 6.55952 0ZM2.94048 14.3659C2.06512 14.3659 1.35714 15.0911 1.35714 15.9878C1.35714 16.8845 2.06512 17.6098 2.94048 17.6098C3.81583 17.6098 4.52381 16.8845 4.52381 15.9878C4.52381 15.0911 3.81583 14.3659 2.94048 14.3659ZM16.0595 13.439C15.1842 13.439 14.4762 14.1643 14.4762 15.061C14.4762 15.9577 15.1842 16.6829 16.0595 16.6829C16.9349 16.6829 17.6429 15.9577 17.6429 15.061C17.6429 14.1643 16.9349 13.439 16.0595 13.439ZM9.27381 8.34146C8.39845 8.34146 7.69048 9.06671 7.69048 9.96342C7.69048 10.8601 8.39845 11.5854 9.27381 11.5854C10.1492 11.5854 10.8571 10.8601 10.8571 9.96342C10.8571 9.06671 10.1492 8.34146 9.27381 8.34146ZM16.0595 6.02439C15.1842 6.02439 14.4762 6.74963 14.4762 7.64634C14.4762 8.54305 15.1842 9.26829 16.0595 9.26829C16.9349 9.26829 17.6429 8.54305 17.6429 7.64634C17.6429 6.74963 16.9349 6.02439 16.0595 6.02439ZM6.55952 1.39024C5.68417 1.39024 4.97619 2.11549 4.97619 3.0122C4.97619 3.9089 5.68417 4.63415 6.55952 4.63415C7.43488 4.63415 8.14286 3.9089 8.14286 3.0122C8.14286 2.11549 7.43488 1.39024 6.55952 1.39024Z" fill="#141609" />
+            </svg>
+            <span>Experimental</span>
+          </div>
+
+          <div class="settings__card">
+            <div class="settings__row">
+              <div class="settings__row-info">
+                <h3 class="settings__row-title">Early Access Program</h3>
+                <p class="settings__row-desc">Test the latest product features before they're released
+                  <br> to all Trezor users.</p>
+              </div>
+              <div class="settings__row-control">
+                <button class="settings__btn settings__btn--success" type="button">Opt In</button>
+              </div>
+            </div>
+
+            <div class="settings__row">
+              <div class="settings__row-info">
+                <h3 class="settings__row-title">Experimental features</h3>
+                <p class="settings__row-desc">These features are in testing, may be unstable, and might
+                  <br> not have long-term support.</p>
+              </div>
+              <div class="settings__row-control">
+                <label class="settings__toggle">
+                  <input type="checkbox" class="settings__toggle-input">
+                  <span class="settings__toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Контент таба About -->
+      <div class="settings__panel" data-panel="about">
+
+        <div class="settings__group">
+          <div class="settings__group-title">
+            <svg class="settings__group-icon" width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.49735 19C8.21443 19 6.97126 18.7482 5.79967 18.2524C4.66783 17.7752 3.65262 17.0886 2.78055 16.2164C1.90848 15.3442 1.22461 14.3289 0.744838 13.1969C0.249163 12.0278 0 10.7844 0 9.50133C0 8.21822 0.251814 6.97488 0.747489 5.80313C1.22461 4.67113 1.91113 3.65578 2.7832 2.78359C3.65527 1.9114 4.67048 1.22743 5.80232 0.747593C6.97391 0.251849 8.21708 0 9.5 0C10.7829 0 12.0261 0.251849 13.1977 0.747593C14.3295 1.22478 15.3447 1.9114 16.2168 2.78359C17.0889 3.65578 17.7727 4.67113 18.2525 5.80313C18.7482 6.97488 19 8.21822 19 9.50133C19 10.7844 18.7482 12.0278 18.2525 13.1995C17.7754 14.3315 17.0889 15.3469 16.2168 16.2191C15.3447 17.0913 14.3295 17.7752 13.1977 18.2551C12.0234 18.7508 10.7803 19 9.49735 19ZM9.49735 1.32817C4.99121 1.32817 1.32533 4.99456 1.32533 9.50133C1.32533 14.0081 4.99121 17.6745 9.49735 17.6745C14.0035 17.6745 17.6694 14.0081 17.6694 9.50133C17.6694 4.99456 14.0035 1.32817 9.49735 1.32817Z" fill="#141609" />
+              <path d="M9.49735 14.5834C9.13156 14.5834 8.83468 14.2865 8.83468 13.9206V8.61853C8.83468 8.25269 9.13156 7.95577 9.49735 7.95577C9.86314 7.95577 10.16 8.25269 10.16 8.61853V13.9206C10.16 14.2865 9.86314 14.5834 9.49735 14.5834Z" fill="#141609" />
+              <path d="M9.49735 6.85029C9.98484 6.85029 10.38 6.45504 10.38 5.96749C10.38 5.47994 9.98484 5.08469 9.49735 5.08469C9.00986 5.08469 8.61468 5.47994 8.61468 5.96749C8.61468 6.45504 9.00986 6.85029 9.49735 6.85029Z" fill="#141609" />
+            </svg>
+            <span>About</span>
+          </div>
+
+          <div class="settings__card">
+            <div class="settings__row">
+              <div class="settings__row-info">
+                <h3 class="settings__row-title">Trezor App version</h3>
+                <p class="settings__row-desc">Current version</p>
+              </div>
+              <div class="settings__row-control">
+                <span class="settings__version">26.4.2</span>
+              </div>
+            </div>
+
+            <div class="settings__row">
+              <div class="settings__row-info">
+                <h3 class="settings__row-title">Terms of Service</h3>
+                <p class="settings__row-desc">Please read these Terms of Service carefully before using our
+                  <br> software. By using the software, you agree to these legal
+                  <br> terms. You can review our comprehensive legal agreements
+                  <br> and policies.</p>
+              </div>
+              <div class="settings__row-control">
+                <button class="settings__btn settings__btn--alt" type="button" data-js-open-terms>Read Terms</button>
+              </div>
+            </div>
+
+            <div class="settings__row">
+              <div class="settings__row-info">
+                <h3 class="settings__row-title">Privacy Policy</h3>
+                <p class="settings__row-desc">We respect your privacy and are committed to protecting your
+                  <br> personal data. Learn more about how we collect, use, and
+                  <br> share your information in our Privacy Policy.</p>
+              </div>
+              <div class="settings__row-control">
+                <button class="settings__btn settings__btn--alt" type="button" data-js-open-policy>View Policy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="add-account" data-js-modal="add-account">
+  <div class="add-account__overlay" data-js-modal-close></div>
+
+  <div class="add-account__window">
+    <div class="add-account__header">
+      <h2 class="add-account__title">Add account</h2>
+      <button class="add-account__close" type="button" data-js-modal-close aria-label="Close">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M0.201194 8.82973C-0.0665323 9.0975 -0.0664911 9.53152 0.201276 9.79923C0.469043 10.0669 0.903137 10.0669 1.17086 9.79916L5.00009 5.96956L8.82963 9.79882C9.09736 10.0665 9.53148 10.0665 9.79921 9.79882C10.0669 9.53111 10.0669 9.09702 9.79921 8.82932L5.96959 4.99999L9.79893 1.17026C10.0666 0.902514 10.0666 0.468453 9.79879 0.200754C9.53107 -0.0669521 9.09695 -0.0669112 8.82922 0.200836L4.99995 4.03049L1.17039 0.201165C0.90265 -0.0665546 0.46855 -0.0665546 0.20081 0.201165C-0.0669367 0.468892 -0.0669367 0.902953 0.20081 1.17068L4.03051 5.00006L0.201194 8.82973Z" fill="#2B2E32" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="add-account__body">
+      <p class="add-account__subtitle">Active assets</p>
+      <ul class="add-account__list"></ul>
+    </div>
+
+    <div class="add-account__footer">
+      <button class="add-account__submit" type="button" data-js-add-submit hidden>
+        Add Accounts
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="receive-overlay" data-js-modal="receive">
+  <div class="receive-overlay__overlay" data-js-modal-close></div>
+
+  <div class="receive-overlay__window">
+    <div class="receive-overlay__header">
+      <div class="receive-overlay__heading">
+        <h2 class="receive-overlay__title">Receive</h2>
+        <p class="receive-overlay__subtitle">
+          Learn how to <a class="receive__link" href="#">choose the right network</a> to receive your tokens
+        </p>
+      </div>
+      <button class="receive__close receive-overlay__close" type="button" data-js-modal-close aria-label="Close">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M0.201194 8.82973C-0.0665323 9.0975 -0.0664911 9.53152 0.201276 9.79923C0.469043 10.0669 0.903137 10.0669 1.17086 9.79916L5.00009 5.96956L8.82963 9.79882C9.09736 10.0665 9.53148 10.0665 9.79921 9.79882C10.0669 9.53111 10.0669 9.09702 9.79921 8.82932L5.96959 4.99999L9.79893 1.17026C10.0666 0.902514 10.0666 0.468453 9.79879 0.200754C9.53107 -0.0669521 9.09695 -0.0669112 8.82922 0.200836L4.99995 4.03049L1.17039 0.201165C0.90265 -0.0665546 0.46855 -0.0665546 0.20081 0.201165C-0.0669367 0.468892 -0.0669367 0.902953 0.20081 1.17068L4.03051 5.00006L0.201194 8.82973Z" fill="#2B2E32" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="receive-overlay__filters">
+      <div class="receive-overlay__search">
+        <svg class="receive-overlay__search-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13.8674 13.2383L10.2528 9.68154C11.1994 8.65315 11.781 7.29309 11.781 5.79648C11.7805 2.59497 9.14346 0 5.89025 0C2.63704 0 0 2.59497 0 5.79648C0 8.99799 2.63704 11.593 5.89025 11.593C7.29586 11.593 8.58505 11.1068 9.5977 10.2985L13.2264 13.8694C13.4032 14.0435 13.6902 14.0435 13.867 13.8694C14.0443 13.6952 14.0443 13.4125 13.8674 13.2383ZM5.89025 10.7011C3.13768 10.7011 0.906298 8.50526 0.906298 5.79648C0.906298 3.08771 3.13768 0.891823 5.89025 0.891823C8.64284 0.891823 10.8742 3.08771 10.8742 5.79648C10.8742 8.50526 8.64284 10.7011 5.89025 10.7011Z" fill="#59626D" />
+        </svg>
+        <input class="receive-overlay__search-input" type="text" placeholder="Search account" data-js-receive-search>
+      </div>
+
+      <div class="receive-overlay__networks" data-js-networks>
+        <button class="receive-overlay__networks-btn" type="button" data-js-networks-toggle>
+          <span class="receive-overlay__networks-label" data-js-networks-label>All networks</span>
+          <svg class="receive-overlay__networks-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 0.99623C14.0007 1.12789 13.9754 1.25841 13.9254 1.3803C13.8755 1.50219 13.8018 1.61305 13.7087 1.70653L7.68312 7.70908C7.49496 7.89541 7.24043 8 6.97511 8C6.7098 8 6.45527 7.89541 6.2671 7.70908L0.241484 1.70653C0.0769576 1.51515 -0.00901399 1.26897 0.000748661 1.01719C0.0105113 0.765404 0.115289 0.526564 0.294144 0.348393C0.472999 0.170223 0.712758 0.065845 0.965508 0.0561199C1.21826 0.0463948 1.46539 0.132038 1.6575 0.295934L6.97009 5.58818L12.2827 0.295934C12.4225 0.155452 12.6011 0.0594401 12.7957 0.020038C12.9904 -0.019364 13.1924 -0.000385861 13.3762 0.0745715C13.56 0.149529 13.7174 0.277099 13.8284 0.441153C13.9394 0.605206 13.9991 0.798374 14 0.99623Z" fill="#59626D" />
+          </svg>
+        </button>
+
+        <ul class="receive-overlay__networks-list" data-js-networks-list></ul>
+      </div>
+    </div>
+
+    <ul class="receive-overlay__list" data-js-receive-list></ul>
+  </div>
+</div>
+
+<div class="notifications-overlay" data-js-notifications-overlay>
+  <div class="notifications-overlay__panel">
+    <div class="notifications-overlay__header">
+      <div class="notifications-overlay__tabs">
+        <button class="notifications-overlay__tab notifications-overlay__tab--active" type="button">
+          Notifications
+        </button>
+      </div>
+      <button
+        class="notifications-overlay__close"
+        type="button"
+        aria-label="Close notifications"
+        data-js-notifications-close
+      >
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M0.201194 8.82973C-0.0665323 9.0975 -0.0664911 9.53152 0.201276 9.79923C0.469043 10.0669 0.903137 10.0669 1.17086 9.79916L5.00009 5.96956L8.82963 9.79882C9.09736 10.0665 9.53148 10.0665 9.79921 9.79882C10.0669 9.53111 10.0669 9.09702 9.79921 8.82932L5.96959 4.99999L9.79893 1.17026C10.0666 0.902514 10.0666 0.468453 9.79879 0.200754C9.53107 -0.0669521 9.09695 -0.0669112 8.82922 0.200836L4.99995 4.03049L1.17039 0.201165C0.90265 -0.0665546 0.46855 -0.0665546 0.20081 0.201165C-0.0669367 0.468892 -0.0669367 0.902953 0.20081 1.17068L4.03051 5.00006L0.201194 8.82973Z" fill="#2B2E32" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="notifications-overlay__body">
+      <h3 class="notifications-overlay__title">No notifications</h3>
+      <p class="notifications-overlay__description">
+        You'll see all important notifications here.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="docs-modal-overlay" id="termsModal">
+  <div class="docs-modal">
+    <a class="docs-modal__back" href="#" data-js-close-docs>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5.65625 0.100403C5.76009 0.0994959 5.86291 0.119398 5.95898 0.158997C6.05504 0.198622 6.14249 0.256991 6.21582 0.330872C6.28919 0.40485 6.34747 0.492941 6.38672 0.589661C6.42595 0.68636 6.44524 0.789922 6.44434 0.894348C6.44344 0.998751 6.42271 1.10208 6.38184 1.19806C6.34123 1.29338 6.2809 1.37863 6.20703 1.45099L6.20801 1.45197L2.76855 4.92072L14.5186 4.92072C14.7261 4.92076 14.9248 5.00443 15.0713 5.15216C15.2178 5.29991 15.2998 5.50022 15.2998 5.7088C15.2997 5.91727 15.2177 6.11777 15.0713 6.26544C14.9248 6.41297 14.726 6.49586 14.5186 6.49591L2.76758 6.49591L6.20801 9.96466L6.20898 9.96564C6.3513 10.1142 6.42951 10.3131 6.42773 10.5193C6.42596 10.7256 6.34408 10.9231 6.19922 11.0692C6.0544 11.2151 5.85842 11.2978 5.65332 11.2996C5.44806 11.3014 5.24994 11.2225 5.10254 11.0789L5.10156 11.077L0.329102 6.26447C0.18276 6.11681 0.100675 5.91719 0.100586 5.7088C0.100586 5.50025 0.182625 5.2999 0.329102 5.15216L5.10156 0.339661C5.17342 0.264946 5.25953 0.20501 5.35449 0.163879C5.44984 0.122634 5.55245 0.101312 5.65625 0.100403Z" fill="#59626D" stroke="#59626D" stroke-width="0.2" />
+      </svg>
+      Back
+    </a>
+    <h1 class="docs-modal__title">Terms of Service</h1>
+    <div class="docs-modal__content">
+      <h3>General Provisions</h3>
+      <p>By accessing or using this application (hereinafter referred to as the "Service"), you agree to be bound by these Terms. The Service acts as an interface
+        <br> for interacting with your hardware wallet and various blockchain networks.</p>
+
+      <h3>1. Non-Custodial Nature</h3>
+      <p>The Service is non-custodial. We do not store, possess, or have access to your private keys, passwords, or recovery phrases (seed phrases). Access to
+        <br> your digital assets is managed exclusively through your hardware device and your 12, 18, 20, 24, or 33-word recovery phrase.</p>
+
+      <h3>2. User Responsibility</h3>
+      <ul>
+        <li><strong>Security of the Phrase: </strong>You bear sole and exclusive responsibility for the safety of your recovery phrase. Loss of this phrase will result in the permanent
+          <br> and irreversible loss of access to your funds.</li>
+        <li><strong>Address Verification:</strong> When receiving or sending funds, you are required to verify the destination address shown in the application against the address
+          <br> displayed on your Trezor hardware device.</li>
+        <li><strong>Tax Reporting:</strong> The "Tax Reports" features are provided for informational purposes only. You are responsible for the accuracy of tax calculations and for
+          <br> fulfilling your tax obligations in accordance with applicable laws.</li>
+      </ul>
+
+      <h3>3. Risk Disclosure</h3>
+      <ul>
+        <li>Cryptocurrencies are highly volatile. You acknowledge the risk of asset value fluctuations.</li>
+        <li>Blockchain transactions are irreversible. Funds sent to an incorrect address cannot be recovered.</li>
+        <li>Market data provided in the "Market" section is provided on an "as-is" basis and does not constitute financial or investment advice.</li>
+      </ul>
+
+      <h3>4. Third-Party Services</h3>
+      <p>The Service may integrate third-party providers (e.g., Blockpit) for exchange or tax reporting features. By using these features, you agree to the
+        <br> respective third parties' terms and conditions.</p>
+
+      <h3>5. Disclaimer of Warranties</h3>
+      <p>We do not guarantee 100% uninterrupted operation of the Service. We are not liable for any failures caused by blockchain networks, hardware
+        <br> malfunctions, or internet connectivity issues.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Privacy Policy -->
+<div class="docs-modal-overlay" id="policyModal">
+  <div class="docs-modal">
+    <a class="docs-modal__back" href="#" data-js-close-docs>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5.65625 0.100403C5.76009 0.0994959 5.86291 0.119398 5.95898 0.158997C6.05504 0.198622 6.14249 0.256991 6.21582 0.330872C6.28919 0.40485 6.34747 0.492941 6.38672 0.589661C6.42595 0.68636 6.44524 0.789922 6.44434 0.894348C6.44344 0.998751 6.42271 1.10208 6.38184 1.19806C6.34123 1.29338 6.2809 1.37863 6.20703 1.45099L6.20801 1.45197L2.76855 4.92072L14.5186 4.92072C14.7261 4.92076 14.9248 5.00443 15.0713 5.15216C15.2178 5.29991 15.2998 5.50022 15.2998 5.7088C15.2997 5.91727 15.2177 6.11777 15.0713 6.26544C14.9248 6.41297 14.726 6.49586 14.5186 6.49591L2.76758 6.49591L6.20801 9.96466L6.20898 9.96564C6.3513 10.1142 6.42951 10.3131 6.42773 10.5193C6.42596 10.7256 6.34408 10.9231 6.19922 11.0692C6.0544 11.2151 5.85842 11.2978 5.65332 11.2996C5.44806 11.3014 5.24994 11.2225 5.10254 11.0789L5.10156 11.077L0.329102 6.26447C0.18276 6.11681 0.100675 5.91719 0.100586 5.7088C0.100586 5.50025 0.182625 5.2999 0.329102 5.15216L5.10156 0.339661C5.17342 0.264946 5.25953 0.20501 5.35449 0.163879C5.44984 0.122634 5.55245 0.101312 5.65625 0.100403Z" fill="#59626D" stroke="#59626D" stroke-width="0.2" />
+      </svg>
+      Back
+    </a>
+    <h1 class="docs-modal__title">Privacy Policy</h1>
+    <div class="docs-modal__content">
+      <h3>Introduction</h3>
+      <p>Your privacy is our top priority. This document explains what data may be collected during your use of the application.</p>
+
+      <h3>1. Data We DO NOT Collect</h3>
+      <ul>
+        <li>We do not collect your private keys, recovery phrases, or passwords.</li>
+        <li>We do not collect Personally Identifiable Information (PII) such as your name, physical address, or phone number, unless voluntarily provided for
+      </ul>
+
+      <h3>2. Information We Collect</h3>
+      <ul>
+        <li><strong>Public Addresses:</strong> To display balances and transaction history, the application fetches data from the blockchain via network nodes.</li>
+        <li><strong>Technical Data (Bug Reports):</strong> If enabled in the settings, the application may send anonymous error reports to help us improve stability.</li>
+        <li><strong>Analytics:</strong> If enabled, we collect anonymized usage statistics (e.g., which sections are visited most frequently) to improve the user interface. You may
+          <br> opt-out of this at any time in the "Settings" menu.</li>
+      </ul>
+
+      <h3>3. Use of Data</h3>
+      <p>Collected data is used solely for:</p>
+
+      <ul>
+        <li>Ensuring the correct operation of wallet features.</li>
+        <li>Generating reports (including Tax Reports).</li>
+        <li>Providing technical support to users.</li>
+      </ul>
+
+      <h3>4. Data Sharing with Third Parties</h3>
+      <p>We do not sell your data. Data may be shared with:</p>
+
+      <ul>
+        <li><strong>Blockchain Providers:</strong> To retrieve transaction information.</li>
+        <li><strong>Tax Reporting Partners:</strong> Only if you manually initiate a data export to their service.</li>
+      </ul>
+
+      <h3>5. Data Storage</h3>
+      <p>Your application settings (such as preferred currency or account labels) are stored locally on your device. When you use the "Delete wallet" function or
+        <br> reset the application, this data is permanently erased from the device.</p>
+
+      <h3>6. Your Rights</h3>
+      <p>You have the right to stop using the application at any time and to disable the collection of analytics and bug reports within the security settings.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

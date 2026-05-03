@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+  />
+  <title>Trezor | Recovery phrase</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/animations.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <link rel="preload" href="./fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="./scripts/DocsModal.js" defer></script>
+  <script src="./scripts/RegisterWords.js" defer></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <script src="./scripts/Animations.js" defer></script>
+</head>
+<body class="body">
+<main class="main">
+  <div class="register__process">
+    <div class="register__process-box is-active"></div>
+    <div class="register__process-box"></div>
+    <div class="register__process-box"></div>
+  </div>
+  <section class="auth">
+    <img
+      class="auth__logo"
+      src="./icons/logo.svg"
+      alt="Ledger Logo"
+      width="130"
+      height="33"
+      loading="eager"
+    />
+    <h1 class="auth__title">Recovery phrase</h1>
+    <div class="auth__description register__description">
+      <p>Your recovery phrase is a fixed set of 20 random words to access and recover your wallet.</p>
+    </div>
+
+    <section class="register">
+      <ul class="register__words">
+        <li class="register__word"><span class="register__word-number">1.</span>orange</li>
+        <li class="register__word"><span class="register__word-number">2.</span>syntax</li>
+        <li class="register__word"><span class="register__word-number">3.</span>elephant</li>
+        <li class="register__word"><span class="register__word-number">4.</span>main</li>
+        <li class="register__word"><span class="register__word-number">5.</span>bacon</li>
+        <li class="register__word"><span class="register__word-number">6.</span>maiden</li>
+        <li class="register__word"><span class="register__word-number">7.</span>metal</li>
+        <li class="register__word"><span class="register__word-number">8.</span>forest</li>
+        <li class="register__word"><span class="register__word-number">9.</span>sample</li>
+        <li class="register__word"><span class="register__word-number">10.</span>lemon</li>
+        <li class="register__word"><span class="register__word-number">11.</span>magnet</li>
+        <li class="register__word"><span class="register__word-number">12.</span>apple</li>
+        <li class="register__word"><span class="register__word-number">13.</span>apple</li>
+        <li class="register__word"><span class="register__word-number">14.</span>ocean</li>
+        <li class="register__word"><span class="register__word-number">15.</span>travel</li>
+        <li class="register__word"><span class="register__word-number">16.</span>quilt</li>
+        <li class="register__word"><span class="register__word-number">17.</span>bicycle</li>
+        <li class="register__word"><span class="register__word-number">18.</span>monkey</li>
+        <li class="register__word"><span class="register__word-number">19.</span>rocket</li>
+        <li class="register__word"><span class="register__word-number">20.</span>kangaroo</li>
+      </ul>
+
+      <div class="register__copy-wrap">
+        <button class="register__copy" type="button" id="copyBtn">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2.41647 14H8.78346C10.0074 14 11.011 13.0817 11.1679 11.9H11.5835C12.9158 11.9 14 10.8158 14 9.48353V2.41647C14 1.08416 12.9158 0 11.5835 0H5.21647C3.88416 0 2.8 1.08416 2.8 2.41647V2.8H2.41647C1.08416 2.8 0 3.88416 0 5.21647V11.5835C0 12.9158 1.08416 14 2.41647 14ZM4.2 2.41647C4.2 1.85598 4.65598 1.4 5.21647 1.4H11.5835C12.144 1.4 12.6 1.85598 12.6 2.41647V9.48346C12.6 10.044 12.144 10.5 11.5835 10.5H11.2V5.21647C11.2 3.88416 10.1158 2.8 8.78353 2.8H4.2V2.41647ZM1.4 5.21647C1.4 4.65598 1.85598 4.2 2.41647 4.2H8.78346C9.34402 4.2 9.8 4.65598 9.8 5.21647V11.5835C9.8 12.144 9.34402 12.6 8.78353 12.6H2.41647C1.85598 12.6 1.4 12.144 1.4 11.5835V5.21647Z" fill="#5AD38E" />
+          </svg>
+          <span class="register__copy-text">Copy phrase</span>
+        </button>
+      </div>
+
+      <a class="register__button" href="register-step-2.html">Continue</a>
+
+      <p class="register__notice">You bear full responsibility for the security of the wallet and the recovery phrase</p>
+    </section>
+
+    <div class="auth__links">By continuing, you agree to our
+      <button class="auth__link" type="button" data-js-open-terms>Terms of Use</button> and
+      <button class="auth__link" type="button" data-js-open-policy>Privacy Policy</button>.</div>
+  </section>
+  <a
+    href="auth.html"
+    class="register__back-button"
+  >
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5.65601 0.100342C5.75984 0.0994348 5.86267 0.119337 5.95874 0.158936C6.05479 0.198561 6.14225 0.25693 6.21558 0.330811C6.28894 0.404789 6.34723 0.49288 6.38647 0.5896C6.4257 0.686299 6.44499 0.789861 6.44409 0.894287C6.44319 0.99869 6.42246 1.10201 6.38159 1.198C6.34098 1.29332 6.28066 1.37857 6.20679 1.45093L6.20776 1.4519L2.76831 4.92065L14.5183 4.92065C14.7259 4.9207 14.9245 5.00437 15.071 5.1521C15.2176 5.29985 15.2996 5.50016 15.2996 5.70874C15.2995 5.91721 15.2175 6.11771 15.071 6.26538C14.9246 6.41291 14.7257 6.4958 14.5183 6.49585L2.76733 6.49585L6.20776 9.9646L6.20874 9.96558C6.35106 10.1142 6.42927 10.3131 6.42749 10.5193C6.42571 10.7255 6.34384 10.923 6.19897 11.0691C6.05416 11.215 5.85818 11.2977 5.65308 11.2996C5.44782 11.3014 5.24969 11.2224 5.10229 11.0789L5.10132 11.0769L0.328857 6.2644C0.182516 6.11675 0.100431 5.91713 0.100342 5.70874C0.100342 5.50019 0.182381 5.29984 0.328857 5.1521L5.10132 0.3396C5.17317 0.264885 5.25929 0.204949 5.35425 0.163818C5.4496 0.122573 5.5522 0.101251 5.65601 0.100342Z" fill="#59626D" stroke="#59626D" stroke-width="0.2" />
+    </svg>
+    Back
+  </a>
+</main>
+
+<div class="docs-modal-overlay" id="termsModal">
+  <div class="docs-modal">
+    <a class="docs-modal__back" href="#" data-js-close-docs>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5.65625 0.100403C5.76009 0.0994959 5.86291 0.119398 5.95898 0.158997C6.05504 0.198622 6.14249 0.256991 6.21582 0.330872C6.28919 0.40485 6.34747 0.492941 6.38672 0.589661C6.42595 0.68636 6.44524 0.789922 6.44434 0.894348C6.44344 0.998751 6.42271 1.10208 6.38184 1.19806C6.34123 1.29338 6.2809 1.37863 6.20703 1.45099L6.20801 1.45197L2.76855 4.92072L14.5186 4.92072C14.7261 4.92076 14.9248 5.00443 15.0713 5.15216C15.2178 5.29991 15.2998 5.50022 15.2998 5.7088C15.2997 5.91727 15.2177 6.11777 15.0713 6.26544C14.9248 6.41297 14.726 6.49586 14.5186 6.49591L2.76758 6.49591L6.20801 9.96466L6.20898 9.96564C6.3513 10.1142 6.42951 10.3131 6.42773 10.5193C6.42596 10.7256 6.34408 10.9231 6.19922 11.0692C6.0544 11.2151 5.85842 11.2978 5.65332 11.2996C5.44806 11.3014 5.24994 11.2225 5.10254 11.0789L5.10156 11.077L0.329102 6.26447C0.18276 6.11681 0.100675 5.91719 0.100586 5.7088C0.100586 5.50025 0.182625 5.2999 0.329102 5.15216L5.10156 0.339661C5.17342 0.264946 5.25953 0.20501 5.35449 0.163879C5.44984 0.122634 5.55245 0.101312 5.65625 0.100403Z" fill="#59626D" stroke="#59626D" stroke-width="0.2" />
+      </svg>
+      Back
+    </a>
+    <h1 class="docs-modal__title">Terms of Service</h1>
+    <div class="docs-modal__content">
+      <h3>General Provisions</h3>
+      <p>By accessing or using this application (hereinafter referred to as the "Service"), you agree to be bound by these Terms. The Service acts as an interface
+        <br> for interacting with your hardware wallet and various blockchain networks.</p>
+
+      <h3>1. Non-Custodial Nature</h3>
+      <p>The Service is non-custodial. We do not store, possess, or have access to your private keys, passwords, or recovery phrases (seed phrases). Access to
+        <br> your digital assets is managed exclusively through your hardware device and your 12, 18, 20, 24, or 33-word recovery phrase.</p>
+
+      <h3>2. User Responsibility</h3>
+      <ul>
+        <li><strong>Security of the Phrase: </strong>You bear sole and exclusive responsibility for the safety of your recovery phrase. Loss of this phrase will result in the permanent
+          <br> and irreversible loss of access to your funds.</li>
+        <li><strong>Address Verification:</strong> When receiving or sending funds, you are required to verify the destination address shown in the application against the address
+          <br> displayed on your Trezor hardware device.</li>
+        <li><strong>Tax Reporting:</strong> The "Tax Reports" features are provided for informational purposes only. You are responsible for the accuracy of tax calculations and for
+          <br> fulfilling your tax obligations in accordance with applicable laws.</li>
+      </ul>
+
+      <h3>3. Risk Disclosure</h3>
+      <ul>
+        <li>Cryptocurrencies are highly volatile. You acknowledge the risk of asset value fluctuations.</li>
+        <li>Blockchain transactions are irreversible. Funds sent to an incorrect address cannot be recovered.</li>
+        <li>Market data provided in the "Market" section is provided on an "as-is" basis and does not constitute financial or investment advice.</li>
+      </ul>
+
+      <h3>4. Third-Party Services</h3>
+      <p>The Service may integrate third-party providers (e.g., Blockpit) for exchange or tax reporting features. By using these features, you agree to the
+        <br> respective third parties' terms and conditions.</p>
+
+      <h3>5. Disclaimer of Warranties</h3>
+      <p>We do not guarantee 100% uninterrupted operation of the Service. We are not liable for any failures caused by blockchain networks, hardware
+        <br> malfunctions, or internet connectivity issues.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Privacy Policy -->
+<div class="docs-modal-overlay" id="policyModal">
+  <div class="docs-modal">
+    <a class="docs-modal__back" href="#" data-js-close-docs>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5.65625 0.100403C5.76009 0.0994959 5.86291 0.119398 5.95898 0.158997C6.05504 0.198622 6.14249 0.256991 6.21582 0.330872C6.28919 0.40485 6.34747 0.492941 6.38672 0.589661C6.42595 0.68636 6.44524 0.789922 6.44434 0.894348C6.44344 0.998751 6.42271 1.10208 6.38184 1.19806C6.34123 1.29338 6.2809 1.37863 6.20703 1.45099L6.20801 1.45197L2.76855 4.92072L14.5186 4.92072C14.7261 4.92076 14.9248 5.00443 15.0713 5.15216C15.2178 5.29991 15.2998 5.50022 15.2998 5.7088C15.2997 5.91727 15.2177 6.11777 15.0713 6.26544C14.9248 6.41297 14.726 6.49586 14.5186 6.49591L2.76758 6.49591L6.20801 9.96466L6.20898 9.96564C6.3513 10.1142 6.42951 10.3131 6.42773 10.5193C6.42596 10.7256 6.34408 10.9231 6.19922 11.0692C6.0544 11.2151 5.85842 11.2978 5.65332 11.2996C5.44806 11.3014 5.24994 11.2225 5.10254 11.0789L5.10156 11.077L0.329102 6.26447C0.18276 6.11681 0.100675 5.91719 0.100586 5.7088C0.100586 5.50025 0.182625 5.2999 0.329102 5.15216L5.10156 0.339661C5.17342 0.264946 5.25953 0.20501 5.35449 0.163879C5.44984 0.122634 5.55245 0.101312 5.65625 0.100403Z" fill="#59626D" stroke="#59626D" stroke-width="0.2" />
+      </svg>
+      Back
+    </a>
+    <h1 class="docs-modal__title">Privacy Policy</h1>
+    <div class="docs-modal__content">
+      <h3>Introduction</h3>
+      <p>Your privacy is our top priority. This document explains what data may be collected during your use of the application.</p>
+
+      <h3>1. Data We DO NOT Collect</h3>
+      <ul>
+        <li>We do not collect your private keys, recovery phrases, or passwords.</li>
+        <li>We do not collect Personally Identifiable Information (PII) such as your name, physical address, or phone number, unless voluntarily provided for
+      </ul>
+
+      <h3>2. Information We Collect</h3>
+      <ul>
+        <li><strong>Public Addresses:</strong> To display balances and transaction history, the application fetches data from the blockchain via network nodes.</li>
+        <li><strong>Technical Data (Bug Reports):</strong> If enabled in the settings, the application may send anonymous error reports to help us improve stability.</li>
+        <li><strong>Analytics:</strong> If enabled, we collect anonymized usage statistics (e.g., which sections are visited most frequently) to improve the user interface. You may
+          <br> opt-out of this at any time in the "Settings" menu.</li>
+      </ul>
+
+      <h3>3. Use of Data</h3>
+      <p>Collected data is used solely for:</p>
+
+      <ul>
+        <li>Ensuring the correct operation of wallet features.</li>
+        <li>Generating reports (including Tax Reports).</li>
+        <li>Providing technical support to users.</li>
+      </ul>
+
+      <h3>4. Data Sharing with Third Parties</h3>
+      <p>We do not sell your data. Data may be shared with:</p>
+
+      <ul>
+        <li><strong>Blockchain Providers:</strong> To retrieve transaction information.</li>
+        <li><strong>Tax Reporting Partners:</strong> Only if you manually initiate a data export to their service.</li>
+      </ul>
+
+      <h3>5. Data Storage</h3>
+      <p>Your application settings (such as preferred currency or account labels) are stored locally on your device. When you use the "Delete wallet" function or
+        <br> reset the application, this data is permanently erased from the device.</p>
+
+      <h3>6. Your Rights</h3>
+      <p>You have the right to stop using the application at any time and to disable the collection of analytics and bug reports within the security settings.</p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

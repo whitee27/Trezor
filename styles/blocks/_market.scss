@@ -1,0 +1,345 @@
+@use "../helpers/index" as *;
+
+// ============================
+// .market — обертка контента страницы Market
+// ============================
+.market {
+  padding: 12px 20px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  &__title {
+    font-weight: 600;
+    font-size: 30px;
+    letter-spacing: -0.02em;
+    color: #141609;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  &__notifications-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+
+  &__receive-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 9px 19px 10px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    color: #14231d;
+    background: #5ad38e;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+
+    &:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+// ============================
+// .market-statistic — блок верхних карточек со статистикой
+// ============================
+.market-statistic {
+  margin-bottom: 35px;
+  padding-inline: 15px;
+
+  &__title {
+    font-weight: 600;
+    font-size: 21px;
+    letter-spacing: -0.02em;
+    color: #141609;
+  }
+
+  &__description {
+    font-size: 15px;
+    line-height: 145%;
+    letter-spacing: -0.01em;
+    color: #a0a4ac;
+    margin: 11px 0 25px;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 15px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
+    }
+  }
+
+  &__card-label {
+    font-size: 15px;
+    line-height: 145%;
+    letter-spacing: -0.01em;
+    color: #a0a4ac;
+    margin-bottom: 7px;
+  }
+
+  &__card-value {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 145%;
+    letter-spacing: -0.01em;
+    color: #141609;
+    margin-bottom: 10px;
+  }
+
+  &__card-percent {
+    &--up {
+      color: #136334;
+    }
+
+    &--down {
+      color: #B33030;
+    }
+  }
+
+  &__card-chart {
+    width: 100%;
+    display: flex;
+    border-radius: 10px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+    }
+  }
+}
+
+// ============================
+// .market-price — таблица цен криптовалют
+// ============================
+.market-price {
+  padding-inline: 15px;
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  &__title {
+    font-weight: 600;
+    font-size: 21px;
+    letter-spacing: -0.02em;
+    color: #141609;
+  }
+
+  &__sort {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    &-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      color: #59626d;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: #141609;
+      }
+
+      &.is-active {
+        font-weight: 600;
+        color: #141609;
+      }
+    }
+  }
+
+  &__table {
+    width: 100%;
+    background: #fff;
+    border-radius: 17px;
+    overflow: hidden;
+    border-collapse: collapse;
+
+    td {
+      padding: 12.5px 28px;
+      border-bottom: 1px solid #EDEFF2;
+
+      &:not(:first-child) {
+        white-space: nowrap;
+        width: auto;
+      }
+
+      &:first-child {
+        width: 25%;
+      }
+
+      &:last-child {
+        padding-right: 32px;
+      }
+    }
+
+    thead {
+      td {
+        padding-top: 22px;
+
+        &:first-child {
+          padding-left: 82px;
+        }
+      }
+
+      td,
+      a {
+        font-size: 13px;
+        letter-spacing: -0.01em;
+        color: #59626d;
+      }
+
+      a {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        text-decoration: none;
+      }
+    }
+
+    tbody {
+      td {
+        font-size: 13px;
+        letter-spacing: -0.01em;
+        color: #141609;
+      }
+
+      tr {
+        transition: background 0.2s ease;
+
+        &:hover {
+          background: #f9fafc;
+        }
+
+        &:last-child td {
+          border: 0;
+        }
+      }
+    }
+  }
+
+  &__name {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  &__name-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F3F5F8;
+
+    img {
+      width: 31px;
+    }
+  }
+
+  &__name-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    text-wrap: nowrap;
+
+    b {
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      color: #141609;
+    }
+
+    span {
+      font-size: 13px;
+      letter-spacing: -0.01em;
+      color: #59626d;
+    }
+  }
+
+  &__price-value {
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    color: #141609;
+  }
+
+  &__chart-img {
+    width: 64px;
+    min-width: 64px;
+  }
+
+  &__change {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: -0.01em;
+
+    img {
+      width: 14px;
+      min-width: 14px;
+    }
+
+    &--up {
+      color: #136334;
+    }
+
+    &--down {
+      color: #c03540;
+    }
+  }
+}

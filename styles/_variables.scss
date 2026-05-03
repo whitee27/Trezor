@@ -1,0 +1,16 @@
+@use "helpers/index" as *;
+
+:root {
+  --color-light: #ffffff;
+
+
+  --color-green: #5ad38e;
+  --color-red: #EA2E49;
+
+  --font-family-base: "Inter", sans-serif;
+
+  --container-width: #{rem(1200)};
+  --container-padding-x: #{rem(0)};
+
+  --transition-duration: 0.2s;
+}

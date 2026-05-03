@@ -1,0 +1,492 @@
+/* =========================================================
+   animations.css
+   Анимации появления и микро-интеракции для Ledger.
+
+   Все длительности / задержки / тайминги — в кастом-проперти,
+   чтобы было удобно тюнить из одного места.
+   ========================================================= */
+
+:root {
+  /* Длительности */
+  --anim-fast: .18s;
+  --anim-base: .35s;
+  --anim-slow: .55s;
+
+  /* Тайминги */
+  --ease-out-soft:    cubic-bezier(.22, .61, .36, 1);
+  --ease-out-back:    cubic-bezier(.34, 1.56, .64, 1); /* лёгкий overshoot */
+  --ease-out-spring:  cubic-bezier(.5, 1.8, .55, 1);   /* пружина */
+  --ease-in-out:      cubic-bezier(.4, 0, .2, 1);
+}
+
+/* =========================================================
+   1. KEYFRAMES
+   ========================================================= */
+
+@keyframes ledger-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes ledger-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ledger-rise-soft {
+  from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0);   filter: blur(0); }
+}
+
+@keyframes ledger-slide-left {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ledger-slide-right {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ledger-slide-down {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ledger-pop {
+  0%   { opacity: 0; transform: scale(.9); }
+  60%  { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ledger-zoom-blur {
+  from { opacity: 0; transform: scale(.94); filter: blur(8px); }
+  to   { opacity: 1; transform: scale(1);   filter: blur(0); }
+}
+
+@keyframes ledger-icon-spin-in {
+  from { opacity: 0; transform: rotate(-12deg) scale(.8); }
+  to   { opacity: 1; transform: rotate(0)      scale(1); }
+}
+
+@keyframes ledger-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+@keyframes ledger-bounce-in {
+  0%   { opacity: 0; transform: translateY(-12px) scale(.95); }
+  60%  { opacity: 1; transform: translateY(4px)   scale(1.02); }
+  100% { opacity: 1; transform: translateY(0)     scale(1); }
+}
+
+@keyframes ledger-star-burst {
+  0%   { transform: scale(.8) rotate(-12deg); }
+  50%  { transform: scale(1.35) rotate(8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* =========================================================
+   2. ПОЯВЛЕНИЕ КОНТЕНТА СТРАНИЦЫ
+   ========================================================= */
+
+/* .main без общего fade-in — иначе сайдбар внутри тоже плавно появляется
+   при каждом переходе между страницами, а он должен быть статичным. */
+
+/* Сайдбар — без анимаций появления и hover'ов (по требованию) */
+
+/* Крупные секции страницы — мягкий blur-rise.
+   Сайдбар исключён через :not — у него не должно быть никаких анимаций. */
+.main > section:not(.sidebar),
+.main > .home,
+.main > .accounts,
+.main > .market,
+.main > .reports,
+.main > .settings,
+.main > .discover,
+.main > .coin {
+  animation: ledger-rise-soft var(--anim-slow) var(--ease-out-soft) both;
+}
+
+.main > *:not(.sidebar):nth-of-type(1) { animation-delay: .08s; }
+.main > *:not(.sidebar):nth-of-type(2) { animation-delay: .18s; }
+.main > *:not(.sidebar):nth-of-type(3) { animation-delay: .28s; }
+.main > *:not(.sidebar):nth-of-type(4) { animation-delay: .38s; }
+
+/* Жёсткий сброс на случай, если какое-то правило выше всё-таки зацепило сайдбар.
+   Также явно opacity: 1 — чтобы он не мерцал даже если родитель fade-in'ится. */
+.sidebar,
+.sidebar *,
+.sidebar *::before,
+.sidebar *::after {
+  animation: none !important;
+}
+.sidebar {
+  opacity: 1 !important;
+}
+
+/* =========================================================
+   3. HOME — особое появление
+   ========================================================= */
+
+/* Баланс — крупно, снизу, с blur */
+.home__balance:not(.home__balance--small) {
+  animation: ledger-zoom-blur .7s var(--ease-out-soft) both;
+  animation-delay: .25s;
+}
+
+/* Кнопки в верхней панели страницы home */
+.home__header-button {
+  animation: ledger-pop .45s var(--ease-out-spring) both;
+}
+.home__header-button:nth-of-type(1) { animation-delay: .35s; }
+.home__header-button:nth-of-type(2) { animation-delay: .42s; }
+.home__header-button:nth-of-type(3) { animation-delay: .49s; }
+
+/* Action-кнопки (Buy/Sell/Swap/Send/Receive) — каскадом снизу */
+.home__action {
+  animation: ledger-rise .45s var(--ease-out-back) both;
+}
+.home__action:nth-of-type(1) { animation-delay: .45s; }
+.home__action:nth-of-type(2) { animation-delay: .52s; }
+.home__action:nth-of-type(3) { animation-delay: .59s; }
+.home__action:nth-of-type(4) { animation-delay: .66s; }
+.home__action:nth-of-type(5) { animation-delay: .73s; }
+.home__action:nth-of-type(6) { animation-delay: .80s; }
+
+/* =========================================================
+   4. СПИСКИ — каскадное появление
+   ========================================================= */
+
+.discover-card,
+.accounts-list__item,
+.operations__item,
+.asset__row:not(.asset__row--head),
+.market__row,
+.reports-table__row,
+.coin__card {
+  animation: ledger-rise var(--anim-base) var(--ease-out-soft) both;
+}
+
+/* Микро-stagger для каждого N-го элемента (до 12, дальше синхронно) */
+.discover-card:nth-child(1),
+.accounts-list__item:nth-child(1),
+.operations__item:nth-child(1),
+.asset__row:nth-of-type(2),
+.market__row:nth-child(1),
+.reports-table__row:nth-child(1)   { animation-delay: .10s; }
+
+.discover-card:nth-child(2),
+.accounts-list__item:nth-child(2),
+.operations__item:nth-child(2),
+.asset__row:nth-of-type(3),
+.market__row:nth-child(2),
+.reports-table__row:nth-child(2)   { animation-delay: .15s; }
+
+.discover-card:nth-child(3),
+.accounts-list__item:nth-child(3),
+.operations__item:nth-child(3),
+.asset__row:nth-of-type(4),
+.market__row:nth-child(3),
+.reports-table__row:nth-child(3)   { animation-delay: .20s; }
+
+.discover-card:nth-child(4),
+.accounts-list__item:nth-child(4),
+.operations__item:nth-child(4),
+.asset__row:nth-of-type(5),
+.market__row:nth-child(4),
+.reports-table__row:nth-child(4)   { animation-delay: .25s; }
+
+.discover-card:nth-child(5),
+.accounts-list__item:nth-child(5),
+.operations__item:nth-child(5),
+.market__row:nth-child(5),
+.reports-table__row:nth-child(5)   { animation-delay: .30s; }
+
+.discover-card:nth-child(6),
+.accounts-list__item:nth-child(6),
+.operations__item:nth-child(6),
+.market__row:nth-child(6),
+.reports-table__row:nth-child(6)   { animation-delay: .35s; }
+
+.discover-card:nth-child(7),
+.market__row:nth-child(7)          { animation-delay: .40s; }
+.discover-card:nth-child(8),
+.market__row:nth-child(8)          { animation-delay: .45s; }
+.discover-card:nth-child(9),
+.market__row:nth-child(9)          { animation-delay: .50s; }
+.discover-card:nth-child(n+10),
+.market__row:nth-child(n+10)       { animation-delay: .55s; }
+
+/* Карточки coin (внутри coin/token) — поочерёдно справа */
+.coin__card:nth-of-type(1) { animation: ledger-slide-right .5s var(--ease-out-soft) both; animation-delay: .15s; }
+.coin__card:nth-of-type(2) { animation: ledger-slide-right .5s var(--ease-out-soft) both; animation-delay: .25s; }
+.coin__card:nth-of-type(3) { animation: ledger-slide-right .5s var(--ease-out-soft) both; animation-delay: .35s; }
+
+/* =========================================================
+   5. МОДАЛКИ И ПОПАПЫ
+   ========================================================= */
+
+.news-modal.is-open .news-modal__dialog,
+.receive-modal.is-open .receive-modal__dialog,
+.asset-modal.is-open .asset-modal__dialog,
+.operation-modal.is-open .operation-modal__dialog {
+  animation: ledger-bounce-in .35s var(--ease-out-back) both;
+}
+
+.news-modal.is-open .news-modal__overlay,
+.receive-modal.is-open .receive-modal__overlay,
+.asset-modal.is-open .asset-modal__overlay,
+.operation-modal.is-open .operation-modal__overlay {
+  animation: ledger-fade-in .25s var(--ease-out-soft) both;
+}
+
+/* Попап опций аккаунта — выезд сверху */
+.accounts__options-popup:not([hidden]) {
+  animation: ledger-slide-down .22s var(--ease-out-soft) both;
+  transform-origin: top right;
+}
+
+/* Список селектов (currency, settings, discover) — мягкий fade */
+.discover__select-list:not([hidden]),
+.currency-select__list:not([hidden]),
+.settings-select.is-open .settings-select__list {
+  animation: ledger-slide-down .2s var(--ease-out-soft) both;
+  transform-origin: top;
+}
+
+/* Опции списка — каскадное появление */
+.discover__select-list:not([hidden]) .discover__select-option,
+.currency-select__list:not([hidden]) .currency-select__option,
+.settings-select.is-open .settings-select__option {
+  animation: ledger-rise .25s var(--ease-out-soft) both;
+}
+.discover__select-list:not([hidden]) .discover__select-option:nth-child(1),
+.currency-select__list:not([hidden]) .currency-select__option:nth-child(1),
+.settings-select.is-open .settings-select__option:nth-child(1)  { animation-delay: .03s; }
+.discover__select-list:not([hidden]) .discover__select-option:nth-child(2),
+.currency-select__list:not([hidden]) .currency-select__option:nth-child(2),
+.settings-select.is-open .settings-select__option:nth-child(2)  { animation-delay: .06s; }
+.discover__select-list:not([hidden]) .discover__select-option:nth-child(3),
+.currency-select__list:not([hidden]) .currency-select__option:nth-child(3),
+.settings-select.is-open .settings-select__option:nth-child(3)  { animation-delay: .09s; }
+.discover__select-list:not([hidden]) .discover__select-option:nth-child(4),
+.currency-select__list:not([hidden]) .currency-select__option:nth-child(4),
+.settings-select.is-open .settings-select__option:nth-child(4)  { animation-delay: .12s; }
+.discover__select-list:not([hidden]) .discover__select-option:nth-child(5),
+.currency-select__list:not([hidden]) .currency-select__option:nth-child(5),
+.settings-select.is-open .settings-select__option:nth-child(5)  { animation-delay: .15s; }
+.discover__select-list:not([hidden]) .discover__select-option:nth-child(n+6),
+.currency-select__list:not([hidden]) .currency-select__option:nth-child(n+6),
+.settings-select.is-open .settings-select__option:nth-child(n+6) { animation-delay: .18s; }
+
+/* =========================================================
+   6. ИНТЕРАКТИВ — hover/active
+   ========================================================= */
+
+.discover-card,
+.accounts-list__item,
+.market__row,
+.coin__card,
+.home__header-button,
+.home__action,
+.accounts-list__action,
+.accounts-list__add,
+.button,
+.discover__select-option,
+.settings-select__option,
+.currency-select__option,
+.coin__button {
+  transition:
+    transform var(--anim-fast) var(--ease-out-soft),
+    background-color var(--anim-fast) var(--ease-out-soft),
+    border-color var(--anim-fast) var(--ease-out-soft),
+    box-shadow var(--anim-fast) var(--ease-out-soft),
+    opacity var(--anim-fast) var(--ease-out-soft);
+}
+
+/* Карточки — подъём + лёгкое свечение */
+.discover-card:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+.discover-card:active {
+  transform: translateY(-1px) scale(1);
+  transition-duration: .08s;
+}
+
+.coin__card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+}
+.coin__card:active {
+  transform: translateY(0);
+  transition-duration: .08s;
+}
+
+/* Кнопки верхней панели home — пружина */
+.home__header-button {
+  transition: transform .25s var(--ease-out-spring), background-color .15s ease;
+}
+.home__header-button:hover { transform: scale(1.1) rotate(-3deg); }
+.home__header-button:active { transform: scale(.94); transition-duration: .08s; }
+
+/* Action-кнопки на home */
+.home__action { will-change: transform; }
+.home__action:hover {
+  transform: translateY(-3px);
+}
+.home__action:active {
+  transform: translateY(-1px);
+  transition-duration: .08s;
+}
+
+/* Иконка action вращается чуть-чуть на hover */
+.home__action:hover svg,
+.home__action:hover img {
+  transform: rotate(-6deg) scale(1.08);
+  transition: transform .25s var(--ease-out-spring);
+}
+
+/* Строки списков — лёгкий сдвиг */
+.accounts-list__item:hover,
+.market__row:hover {
+  transform: translateX(3px);
+  background-color: rgba(255, 255, 255, .02);
+}
+
+/* Аватарки/иконки в строках списка — подскок */
+.accounts-list__item:hover .accounts-list__coin-icon,
+.market__row:hover .market__coin-icon,
+.discover-card:hover .discover-card__image {
+  transform: scale(1.08) rotate(-4deg);
+  transition: transform .25s var(--ease-out-spring);
+}
+
+/* Кнопка добавления */
+.accounts-list__add:active,
+.button:active {
+  transform: translateY(0);
+  box-shadow: none;
+  transition-duration: .08s;
+}
+
+/* Звёздочка избранного — упругая пружина */
+.accounts-list__action--favorite {
+  transition: transform var(--anim-fast) var(--ease-out-spring);
+}
+.accounts-list__action--favorite:hover {
+  transform: scale(1.2) rotate(-8deg);
+}
+.accounts-list__action--favorite:active {
+  transform: scale(.9);
+  transition-duration: .08s;
+}
+.accounts-list__action--favorite.is-active {
+  animation: ledger-star-burst .45s var(--ease-out-spring);
+}
+
+/* Стрелки селектов */
+.currency-select__chevron,
+.settings-select__chevron,
+.discover__select-caret {
+  transition: transform .25s var(--ease-out-back);
+}
+
+/* Кнопки 1D/1W/1M/... в coin */
+.coin__button:hover {
+  transform: translateY(-1px);
+}
+.coin__button:active {
+  transform: translateY(0);
+  transition-duration: .08s;
+}
+
+/* Сайдбар — без hover/active/pulse эффектов (по требованию) */
+
+/* =========================================================
+   7. ВВОД И ПОЛЯ ПОИСКА
+   ========================================================= */
+
+.discover__search-input,
+.accounts-list__search-input,
+.market__search-input {
+  transition: color var(--anim-fast) ease;
+}
+
+/* SVG-иконка поиска — на focus в инпуте слегка растёт */
+.discover__search:focus-within .discover__search-icon,
+.accounts-list__search:focus-within svg,
+.market__search:focus-within svg {
+  transform: scale(1.1);
+  opacity: 1;
+  transition: transform var(--anim-fast) var(--ease-out-spring);
+}
+
+/* =========================================================
+   8. КНОПКА HIDE-BALANCE
+   ========================================================= */
+
+[data-js-hide-balance-button] svg {
+  transition: transform .3s var(--ease-out-spring), opacity .2s ease;
+}
+[data-js-hide-balance-button]:hover svg {
+  transform: scale(1.12);
+}
+[data-js-hide-balance-button].is-active svg {
+  transform: scale(.92) rotate(8deg);
+  opacity: .8;
+}
+
+/* =========================================================
+   9. ПЕРЕКЛЮЧАТЕЛИ (toggles, switches)
+   ========================================================= */
+
+.accounts__switch-track,
+.settings-toggle__track {
+  transition: background-color .25s var(--ease-out-soft);
+}
+.accounts__switch-thumb,
+.settings-toggle__thumb {
+  transition: transform .25s var(--ease-out-spring), background-color .2s ease;
+}
+
+/* =========================================================
+   10. ОПЦИИ СЕЛЕКТОВ — hover-эффект
+   ========================================================= */
+
+.discover__select-option:hover,
+.settings-select__option:hover,
+.currency-select__option:hover {
+  transform: translateX(2px);
+}
+
+/* =========================================================
+   11. УВАЖЕНИЕ К ПОЛЬЗОВАТЕЛЮ
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.reports-table__dots::after {
+  content: '';
+  display: inline-block;
+  width: 1.5ch;
+  text-align: left;
+  animation: loadingDots 1.2s steps(4, end) infinite;
+}
+
+@keyframes loadingDots {
+  0%   { content: ''; }
+  25%  { content: '.'; }
+  50%  { content: '..'; }
+  75%  { content: '...'; }
+  100% { content: ''; }
+}

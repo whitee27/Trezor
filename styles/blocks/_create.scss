@@ -1,0 +1,232 @@
+.create {
+  padding-top: 130px;
+
+  &__switcher {
+    display: inline-flex;
+    gap: 0;
+    padding: 6px;
+    background: #1a1a1a;
+    border: 1px solid #1e1e1e;
+    border-radius: 100px;
+    width: 215px;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    width: 900px;
+    justify-content: space-between;
+    margin-bottom: 36px;
+
+    &-hide-button,
+    &-copy-button{
+      width: 120px;
+      text-wrap: nowrap;
+      align-items: center;
+      background: transparent;
+      border: 1px solid transparent;
+      outline:  none;
+      display: inline-flex;
+      align-items: center;
+      column-gap: 14px;
+      font-weight: 500;
+      font-size: 13px;
+      line-height: 135%;
+      color: #858585;
+      cursor:  pointer;
+      transition-duration: 0.2s;
+
+      &:hover {
+        color: #fff;
+
+        & svg path {
+          fill: #fff;
+        }
+      }
+
+      &:active {
+        color: #8b80db;
+
+        & svg path {
+          fill: #8b80db;
+        }
+      }
+    }
+  }
+
+  &__title {
+    padding-bottom: 18px;
+  }
+
+  &__description {
+    padding-bottom: 30px;
+  }
+
+  &__switcher-btn {
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 135%;
+    text-align: center;
+    color: rgba(242, 242, 242, 0.35);
+    padding: 16px 24px;
+    width: 100px;
+    height: 48px;
+    border: none;
+    border-radius: 100px;
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+    text-wrap: nowrap;
+
+    &:hover {
+      color: #151515;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    &.is-active {
+      background: #fff;
+      color: #151515;
+
+      &--alt {
+        background: #1e1e1e;
+        color: #f2f2f2;
+      }
+    }
+  }
+
+  // Карточка с сеткой слов
+  &__card {
+    border: 1px solid #1e1e1e;
+    border-radius: 20px;
+    width: 900px;
+    height: 330px;
+    background: #151515;
+  }
+
+  // Сетка слов
+  &__grid {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 30px;
+    list-style: none;
+
+    // 12 слов → 3 колонки × 4 ряда (на скрине у тебя именно так для левой,
+    // но у тебя там визуально 6 колонок × 2 ряда — смотри ниже комментарий)
+    &[data-count="12"] {
+      grid-template-columns: repeat(6, 1fr);
+      margin-bottom: 88px;
+    }
+
+    // 24 слова → 4 колонки × 6 рядов
+    &[data-count="24"] {
+      grid-template-columns: repeat(6, 1fr);
+      margin-bottom: -16px;
+    }
+  }
+
+  &__word {
+    width: 130px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 16px;
+    background: #1a1a1a;
+    border: 1px solid #212121;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 135%;
+    color: #fff;
+
+    &-index {
+      font-weight: 600;
+      font-size: 8px;
+      min-width: 15px;
+      line-height: 135%;
+      color: rgba(242, 242, 242, 0.25);
+    }
+
+    &-text {
+      color: #fff;
+    }
+
+    &-input {
+      width: 70px;
+      outline: none;
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 135%;
+      color: #fff;
+    }
+  }
+
+  // Кнопка Generate
+  &__generate,
+  &__import-btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 25px;
+    width: 840px;
+    height: 60px;
+    background: #fff;
+    border: none;
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+    color: #1a1a1a;
+    cursor: pointer;
+    transition: opacity 0.3s ease, transform 0.2s ease;
+
+    &:hover {
+      opacity: 0.9;
+    }
+
+    &:active {
+      transform: scale(0.99);
+    }
+
+    &-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  &__links {
+    padding-top: 30px;
+  }
+
+  &__suggestions {
+    display: flex;
+    gap: 6px 10px;
+    flex-wrap: wrap;
+    padding-left: 30px;
+  }
+
+  &__suggestion {
+    background: #baaefe;
+    border-radius: 10px;
+    height: 35px;
+    padding-inline: 15px;
+    font-weight: 600;
+    font-size: 12px;
+    text-align: center;
+    color: #000;
+    border: 1px solid transparent;
+    transition-duration:  0.2s;
+
+    &:hover {
+      background: #a095e0;
+    }
+  }
+}
+
+.create__grid.is-hidden {
+  filter: blur(6px);
+  user-select: none;
+  pointer-events: none;
+}

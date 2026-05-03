@@ -1,0 +1,102 @@
+@use "../helpers/index" as *;
+
+// ============================
+// Анимации появления (для AOS оставляем data-aos="fade-up" и т.п.)
+// Здесь — кастомные анимации, которые не входят в AOS из коробки.
+// ============================
+
+// Плавное появление содержимого блоков (для не-scroll контекстов: модалки, уже видимые элементы)
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+// Лёгкое "встряхивание" — для некорректных форм (не используется по умолчанию, но удобно иметь)
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-5px); }
+  75%      { transform: translateX(5px); }
+}
+
+// Микропульс для кнопок-уведомлений
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.05); }
+}
+
+// Плавное "поднятие" модальных окон
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// ============================
+// Утилитарные классы для применения
+// ============================
+
+// Применить через JS: el.classList.add('is-shake')
+.is-shake {
+  animation: shake 0.4s ease;
+}
+
+// Микро-эффект на ховер для кликабельных карточек
+.has-hover-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
+  }
+}
+
+// Класс который AOS добавит автоматически — но мы можем подкрутить переход
+[data-aos] {
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+// ============================
+// Эффект "ripple" на кнопках (волна по клику)
+// ============================
+.has-ripple {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s ease, height 0.5s ease, opacity 0.5s ease;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &:active::after {
+    width: 220px;
+    height: 220px;
+    opacity: 1;
+    transition: 0s;
+  }
+}

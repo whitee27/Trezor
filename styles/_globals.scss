@@ -1,0 +1,163 @@
+@use "helpers/index" as *;
+
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent; /* фон трека */
+}
+
+::-webkit-scrollbar-thumb {
+  backdrop-filter: blur(50px);
+  background: rgba(217, 217, 217, 0.1);
+  border-radius: 123px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  backdrop-filter: blur(50px);
+  background: rgba(141, 141, 141, 0.1);
+}
+
+
+/* ===== Firefox ===== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(141, 141, 141, 0.1) transparent;
+}
+
+html {
+  &.is-lock {
+    overflow: hidden;
+  }
+
+  @include mobile-above {
+    overflow-x: hidden;
+  }
+}
+
+.body {
+  @include fluid-text(18, 14);
+  font-family: var(--font-family-base);
+  letter-spacing: 0;
+  color: #141609;
+  overflow: hidden !important;
+  z-index: 1000;
+  background: #f3f5f8;
+}
+
+.outcome {
+  color: #c22b2b;
+}
+
+.income {
+  color: #2bc25d;
+}
+
+.content {
+  width: 924px;
+  position: relative;
+  left:276px;
+  padding-bottom: 35px;
+}
+
+h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3,
+h4,
+.h4,
+h5,
+.h5,
+h6,
+.h6 {
+  color: #141609;
+}
+
+h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3 {
+  font-family: var(--font-family-accent);
+  font-weight: 500;
+}
+
+h4,
+.h4,
+h5,
+.h5,
+h6,
+.h6 {
+  font-weight: 600;
+}
+
+h1,
+.h1 {
+  letter-spacing: 0.7px;
+  line-height: 1.2;
+}
+
+h2,
+.h2 {
+  @include fluid-text(58, 28);
+
+  line-height: 1.3;
+}
+
+h3,
+.h3 {
+  @include fluid-text(40, 24);
+}
+
+h4,
+.h4 {
+  @include fluid-text(26, 18);
+}
+
+h5,
+.h5 {
+  @include fluid-text(24, 18);
+}
+
+h6,
+.h6 {
+  @include fluid-text(20, 16);
+}
+
+a,
+button,
+label,
+input,
+textarea,
+select,
+svg * {
+  transition-duration: var(--transition-duration);
+}
+
+a {
+  color: inherit;
+
+  &[class] {
+    text-decoration: none;
+  }
+}
+
+a,
+button {
+  &[aria-label] {
+    position: relative;
+
+    &::before {
+      @include abs-center;
+      @include square(rem(44));
+
+      content: "";
+    }
+  }
+}

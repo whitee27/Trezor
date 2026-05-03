@@ -1,0 +1,111 @@
+.auth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 100px;
+
+  &__title {
+    font-weight: 600;
+    font-size: 30px;
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: #141609;
+    padding-block: 70px 18px;
+  }
+
+  &__description {
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    text-align: center;
+    color: #59626d;
+  }
+
+  &__cards {
+    display: flex;
+    column-gap: 20px;
+    padding-block: 38px 130px;
+  }
+
+  &__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 17px;
+    width: 390px;
+    height: 280px;
+    background: #FFFFFF;
+    overflow: hidden; // чтобы картинка не вылезла за скруглённые углы
+    z-index: 0;
+    padding-top: 40px;
+
+    &-title {
+      font-weight: 600;
+      font-size: 21px;
+      letter-spacing: -0.02em;
+      color: #141609;
+      padding-block: 10px;
+    }
+
+    &-description {
+      font-weight: 500;
+      font-size: 15px;
+      line-height: 145%;
+      letter-spacing: -0.01em;
+      text-align: center;
+      color: #59626d;
+      padding-bottom: 22px;
+    }
+
+    &-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border:  1px solid transparent;
+      outline:  none;
+      background: #5ad38e;
+      border-radius: 13px;
+      width: 336px;
+      height: 51px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      color: #14231d;
+      transition-duration:  0.2s;
+    }
+  }
+
+  &__icon {
+    border-radius: 13px;
+    width: 50px;
+    height: 50px;
+    background: #f3f5f8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    outline:  none;
+  }
+
+  &__links {
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    text-align: center;
+    color: #a0a4ac;
+  }
+
+  &__link {
+    color: #141609;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-skip-ink: none;
+    }
+  }
+}

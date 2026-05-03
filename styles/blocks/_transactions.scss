@@ -1,0 +1,215 @@
+.transactions {
+  border-radius: 16px;
+  padding: 30px 15px 0 15px;
+  color: #111827;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  &__title {
+    font-weight: 600;
+    font-size: 21px;
+    letter-spacing: -0.02em;
+    color: #141609;
+  }
+
+  &__search {
+    position: relative;
+    border-radius: 13px;
+    width: 325px;
+  }
+
+  &__search-icon {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    pointer-events: none; // чтобы клик по иконке "проваливался" в инпут
+  }
+
+  &__search-input {
+    width: 100%;
+    height: 36px;
+    padding: 0 14px 0 46px;
+    background: #fff;
+    border: none;
+    border-radius: 13px;
+    font-weight: 500;
+    font-size: 13px;
+    color: #141609;
+    outline: none;
+    transition: box-shadow 0.2s ease;
+
+    &::placeholder {
+
+      color: #858e98;
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 2px #d1d5db;
+    }
+  }
+
+  // ============================
+  // СПИСОК ГРУПП
+  // ============================
+  &__list {
+    list-style: none;
+    margin-bottom: 20px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  // Группа = дата сверху + карточка с транзакциями
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  // Строка над карточкой: дата слева, сумма за день справа
+  &__group-summary {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: 13px;
+    color: #141609;
+    padding-right: 26px;
+  }
+
+  &__group-date {
+    flex: 1;
+  }
+
+  &__group-crypto {
+    width: 35%;
+    text-align: right;
+  }
+
+  &__group-fiat {
+    width: 15%;
+    text-align: right;
+  }
+
+  // ============================
+  // КАРТОЧКА С ТРАНЗАКЦИЯМИ
+  // ============================
+  &__card {
+    background: #fff;
+    border-radius: 15px;
+    width: 893px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    padding: 25px;
+    background-color: #fff;
+    border-radius: 15px;
+  }
+
+  // Иконка-стрелка (вход/выход транзакции)
+  &__icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: #f0f1f3;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #59626d;
+  }
+
+  // Левый блок: тип + время + адрес
+  &__info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 22px;
+  }
+
+  &__info-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__type {
+    font-weight: 600;
+    font-size: 15px;
+    color: #141609;
+  }
+
+  &__time {
+    font-weight: 600;
+    font-size: 15px;
+    color: #59626d;
+  }
+
+  &__address {
+    font-weight: 500;
+    font-size: 15px;
+    color: #59626d;
+  }
+
+  // Правый блок: сумма крипты и фиата
+  &__crypto {
+    width: 35%;
+    text-align: right;
+    font-weight: 500;
+    font-size: 15px;
+    color: #59626d;
+    padding-top: 25px;
+
+    &--alt {
+      padding-top: 0;
+    }
+  }
+
+  &__fiat {
+    width: 131px;
+    text-align: right;
+    font-weight: 500;
+    font-size: 15px;
+    color: #59626d;
+    padding-top: 25px;
+
+    &--alt {
+      padding-top: 0;
+    }
+  }
+
+  // ============================
+  // КНОПКА "ALL TRANSACTIONS"
+  // ============================
+  &__all-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    width: 892px;
+    height: 52px;
+    background: #e6e8eb;
+    border: none;
+    font-weight: 600;
+    font-size: 14px;
+    color: #2b2e32;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: #d1d5db;
+    }
+  }
+}

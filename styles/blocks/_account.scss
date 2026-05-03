@@ -1,0 +1,153 @@
+/* --- Header ----------------------------------------------------------- */
+
+.sidebar__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 13px 11px;
+  margin-top: 20px;
+  border-top: 1px solid #dfe2e7;
+  padding-inline: 18px;
+}
+
+.sidebar__search {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  cursor: text;
+}
+
+.sidebar__search-icon {
+  flex-shrink: 0;
+  color: #A0A4AC;
+  transition: color 0.15s ease;
+}
+
+.sidebar__search:hover .sidebar__search-icon,
+.sidebar__search:focus-within .sidebar__search-icon {
+  color: #1D1F23;
+}
+
+.sidebar__input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  color: #1D1F23;
+  letter-spacing: -0.01em;
+}
+
+.sidebar__input::placeholder {
+  color: #A0A4AC;
+  opacity: 1;
+}
+
+.sidebar__add {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: #A0A4AC;
+  transition: color 0.15s ease;
+}
+
+.sidebar__add:hover {
+  color: #1D1F23;
+}
+
+.sidebar__add svg {
+  display: block;
+}
+
+/* --- List ------------------------------------------------------------- */
+
+.sidebar__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Account item ----------------------------------------------------- */
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.account:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+  border-radius: 8px;
+  padding-left: 6px;
+  padding-right: 6px;
+  margin: 0 -6px;
+}
+
+.account__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.account__icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.account__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.account__name {
+  margin: 0 0 2px;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  color: #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.account__amount {
+  margin: 0;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  color: #59626d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.account__price {
+  margin: 0;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  color: #59626d;
+  white-space: nowrap;
+}
